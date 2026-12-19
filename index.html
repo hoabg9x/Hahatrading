@@ -1,59 +1,80 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hahatrading</title>
-    <!-- Logo hiển thị trên tab trình duyệt (Favicon) -->
     <link rel="icon" type="image/png" href="logo.png">
-    <!-- Bộ icon Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <!-- Kết nối tới file CSS rời -->
     <link rel="stylesheet" href="style.css">
-
 </head>
 <body>
 
     <div class="profile-container">
-        <!-- Nút chọn ngôn ngữ kèm quốc kỳ -->
-        <div class="lang-switcher" role="group" aria-label="Language switcher">
-            <button type="button" class="lang-btn" data-lang="vi">
-                <svg class="flag-icon" viewBox="0 0 30 20" aria-hidden="true">
-                    <rect width="30" height="20" fill="#da251d"/>
-                    <polygon points="15,4 17.9,12.8 10.4,7.4 19.6,7.4 12.1,12.8" fill="#ffff00"/>
-                </svg>
-                <span>VI</span>
-            </button>
-            <button type="button" class="lang-btn" data-lang="en">
-                <svg class="flag-icon" viewBox="0 0 30 20" aria-hidden="true">
-                    <rect width="30" height="20" fill="#012169"/>
-                    <path d="M0,0 L30,20 M30,0 L0,20" stroke="#ffffff" stroke-width="3.6"/>
-                    <path d="M0,0 L30,20 M30,0 L0,20" stroke="#c8102e" stroke-width="2"/>
-                    <path d="M15,0 V20 M0,10 H30" stroke="#ffffff" stroke-width="6"/>
-                    <path d="M15,0 V20 M0,10 H30" stroke="#c8102e" stroke-width="3.4"/>
-                </svg>
-                <span>EN</span>
-            </button>
-            <button type="button" class="lang-btn" data-lang="zh">
-                <svg class="flag-icon" viewBox="0 0 30 20" aria-hidden="true">
-                    <rect width="30" height="20" fill="#de2910"/>
-                    <polygon points="6,4.2 7.2,7.8 4.1,5.6 7.9,5.6 4.8,7.8" fill="#ffde00"/>
-                    <circle cx="11.5" cy="3.2" r="0.9" fill="#ffde00"/>
-                    <circle cx="13.2" cy="5.2" r="0.9" fill="#ffde00"/>
-                    <circle cx="13.2" cy="7.8" r="0.9" fill="#ffde00"/>
-                    <circle cx="11.5" cy="9.8" r="0.9" fill="#ffde00"/>
-                </svg>
-                <span>ZH</span>
+        <!-- Thanh điều khiển: Ngôn ngữ + Dark Mode -->
+        <div class="top-controls">
+            <div class="lang-switcher" role="group" aria-label="Language switcher">
+                <button type="button" class="lang-btn" data-lang="vi">
+                    <svg class="flag-icon" viewBox="0 0 30 20" aria-hidden="true">
+                        <rect width="30" height="20" fill="#da251d"/>
+                        <polygon points="15,4 17.9,12.8 10.4,7.4 19.6,7.4 12.1,12.8" fill="#ffff00"/>
+                    </svg>
+                    <span>VI</span>
+                </button>
+                <button type="button" class="lang-btn" data-lang="en">
+                    <svg class="flag-icon" viewBox="0 0 30 20" aria-hidden="true">
+                        <rect width="30" height="20" fill="#012169"/>
+                        <path d="M0,0 L30,20 M30,0 L0,20" stroke="#ffffff" stroke-width="3.6"/>
+                        <path d="M0,0 L30,20 M30,0 L0,20" stroke="#c8102e" stroke-width="2"/>
+                        <path d="M15,0 V20 M0,10 H30" stroke="#ffffff" stroke-width="6"/>
+                        <path d="M15,0 V20 M0,10 H30" stroke="#c8102e" stroke-width="3.4"/>
+                    </svg>
+                    <span>EN</span>
+                </button>
+                <button type="button" class="lang-btn" data-lang="zh">
+                    <svg class="flag-icon" viewBox="0 0 30 20" aria-hidden="true">
+                        <rect width="30" height="20" fill="#de2910"/>
+                        <polygon points="6,4.2 7.2,7.8 4.1,5.6 7.9,5.6 4.8,7.8" fill="#ffde00"/>
+                        <circle cx="11.5" cy="3.2" r="0.9" fill="#ffde00"/>
+                        <circle cx="13.2" cy="5.2" r="0.9" fill="#ffde00"/>
+                        <circle cx="13.2" cy="7.8" r="0.9" fill="#ffde00"/>
+                        <circle cx="11.5" cy="9.8" r="0.9" fill="#ffde00"/>
+                    </svg>
+                    <span>ZH</span>
+                </button>
+            </div>
+
+            <button type="button" id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode" title="Dark / Light mode">
+                <i class="fa-solid fa-moon"></i>
             </button>
         </div>
 
-        <!-- Ảnh đại diện lấy trực tiếp từ file avatar.jpg cùng thư mục -->
+        <!-- Ảnh đại diện -->
         <img src="avatar.jpg" alt="Avatar" class="avatar">
-        
+
         <h1 class="username">HAHATRADING FOREX</h1>
-        <p class="bio" data-i18n="bioSlogan">Kỷ luật là sức mạnh</p>
-        <p class="bio"><span data-i18n="phoneLabel">SĐT</span>: 0979454401<br>Gmail: Toihoangvanhoa@gmail.com</p>
+
+        <!-- Quote tự động đổi ngẫu nhiên sau mỗi 4.5 giây -->
+        <p class="bio quote-auto" data-i18n="bioSlogan">Kỷ luật là sức mạnh</p>
+
+        <!-- Liên hệ + Copy nhanh -->
+        <div class="contact-box">
+            <div class="contact-row">
+                <span><span data-i18n="phoneLabel">SĐT</span>: <strong>0979454401</strong></span>
+                <button type="button" class="copy-btn" data-copy="0979454401" aria-label="Copy phone">
+                    <i class="fa-regular fa-copy"></i>
+                </button>
+            </div>
+            <div class="contact-row">
+                <span>Gmail: <strong>Toihoangvanhoa@gmail.com</strong></span>
+                <button type="button" class="copy-btn" data-copy="Toihoangvanhoa@gmail.com" aria-label="Copy email">
+                    <i class="fa-regular fa-copy"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- TradingView Ticker Tape -->
+        <div class="ticker-wrapper" id="tickerContainer"></div>
 
         <!-- Hàng icon nhỏ -->
         <div class="social-row">
@@ -70,14 +91,20 @@
                 <i class="fa-brands fa-facebook"></i>
             </a>
             <a href="https://zalo.me/0979454401" target="_blank" rel="noopener noreferrer" aria-label="Zalo">
-                <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true" style="display: block;">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" style="display: block;">
                     <path d="M12 2C6.48 2 2 6.03 2 11c0 2.75 1.37 5.21 3.53 6.85-.14 1.38-.68 2.86-1.45 3.85-.16.21.02.5.28.44 1.88-.42 3.84-1.26 5.19-1.99.8.19 1.62.29 2.45.29 5.52 0 10-4.03 10-9s-4.48-9-10-9zm-1.2 11.4H7.4c-.34 0-.52-.4-.31-.67l2.53-3.23H7.75a.55.55 0 0 1 0-1.1h3.05c.34 0 .52.4.31.67l-2.53 3.23h2.22a.55.55 0 0 1 0 1.1zm2.85 0a.55.55 0 0 1-.55-.55V8.95a.55.55 0 0 1 1.1 0v3.9c0 .3-.25.55-.55.55zm3.3.1a2.15 2.15 0 1 1 0-4.3 2.15 2.15 0 0 1 0 4.3zm0-3.2a1.05 1.05 0 1 0 0 2.1 1.05 1.05 0 0 0 0-2.1z"/>
                 </svg>
             </a>
         </div>
 
-        <!-- Danh sách các nút liên kết -->
+        <!-- Danh sách nút liên kết -->
         <div class="links-list">
+            <a href="https://hoabg9x.github.io/tinhlot/" target="_blank" rel="noopener noreferrer" class="link-btn link-btn--featured">
+                <span class="btn-icon"><i class="fa-solid fa-calculator"></i></span>
+                <span data-i18n="lotBtn">CÔNG CỤ TÍNH LOT SIZE</span>
+                <span class="btn-badge">TOOL</span>
+            </a>
+
             <a href="https://www.instagram.com/_haha.hvh99/" target="_blank" rel="noopener noreferrer" class="link-btn">
                 <span class="btn-icon"><i class="fa-brands fa-instagram"></i></span>
                 <span data-i18n="instagramBtn">INSTAGRAM</span>
@@ -95,7 +122,7 @@
 
             <a href="https://www.facebook.com/hahatrading" target="_blank" rel="noopener noreferrer" class="link-btn fb-link">
                 <span class="btn-icon"><i class="fa-brands fa-facebook-f"></i></span>
-                <span data-i18n="fanpageBtn">FANPAGE</span>
+                <span data-i18n="fanpageBtn">FACEBOOK PAGE</span>
             </a>
 
             <a href="https://zalo.me/0979454401" target="_blank" rel="noopener noreferrer" class="link-btn">
@@ -108,41 +135,79 @@
             </a>
         </div>
 
+       
     </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
     <script>
         (function () {
+            const quotes = {
+                vi: [
+                    'Kỷ luật là sức mạnh',
+                    'Bảo toàn vốn trước khi tìm lợi nhuận',
+                    'Một setup chuẩn đáng giá hơn mười lệnh vội',
+                    'Tôn trọng SL là tôn trọng tài khoản'
+                ],
+                en: [
+                    'Discipline is power',
+                    'Capital preservation comes before profit',
+                    'One A+ setup beats ten rushed entries',
+                    'Respecting your stop loss respects your account'
+                ],
+                zh: [
+                    '自律即力量',
+                    '先守本金，再求利润',
+                    '一次高质量入场胜过十次冲动下单',
+                    '尊重止损就是尊重账户'
+                ]
+            };
+
             const translations = {
                 vi: {
-                    bioSlogan: 'Kỷ luật là sức mạnh',
                     phoneLabel: 'SĐT',
+                    copied: 'Đã sao chép',
+                    lotBtn: 'CÔNG CỤ TÍNH LOT SIZE',
                     instagramBtn: 'INSTAGRAM',
                     tiktokBtn: 'TIKTOK',
                     youtubeBtn: 'YOUTUBE',
                     fanpageBtn: 'FACEBOOK PAGE',
-                    zaloBtn: 'ZALO'
+                    zaloBtn: 'ZALO',
+                    disclaimer: 'Chia sẻ kiến thức & công cụ quản lý vốn. Giao dịch đòn bẩy luôn có rủi ro.'
                 },
                 en: {
-                    bioSlogan: 'Discipline is power',
                     phoneLabel: 'Phone',
+                    copied: 'Copied',
+                    lotBtn: 'LOT SIZE CALCULATOR',
                     instagramBtn: 'INSTAGRAM',
                     tiktokBtn: 'TIKTOK',
                     youtubeBtn: 'YOUTUBE',
                     fanpageBtn: 'FACEBOOK PAGE',
-                    zaloBtn: 'ZALO'
+                    zaloBtn: 'ZALO',
+                    disclaimer: 'Educational content & risk management tools. Leveraged trading involves risk.'
                 },
                 zh: {
-                    bioSlogan: '自律即力量',
                     phoneLabel: '电话',
+                    copied: '已复制',
+                    lotBtn: '仓位手数计算器',
                     instagramBtn: '照片墙',
                     tiktokBtn: '抖音',
                     youtubeBtn: '油管',
                     fanpageBtn: '脸书主页',
-                    zaloBtn: '扎洛'
+                    zaloBtn: '扎洛',
+                    disclaimer: '仅供学习交流与风险管理工具参考。杠杆交易存在风险。'
                 }
             };
 
             let currentLang = 'vi';
+            let quoteIndex = 0;
+
+            function pickRandomQuoteIndex(total, current) {
+                if (total <= 1) return 0;
+                let next = Math.floor(Math.random() * total);
+                if (next === current) next = (current + 1) % total;
+                return next;
+            }
 
             function detectLanguage() {
                 try {
@@ -161,27 +226,129 @@
                 return 'en';
             }
 
-            function applyLanguage(langCode) {
+            function renderTicker(isDark) {
+                const container = document.getElementById('tickerContainer');
+                if (!container) return;
+                container.innerHTML = '';
+
+                const script = document.createElement('script');
+                script.src = 'https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js';
+                script.async = true;
+                script.textContent = JSON.stringify({
+                   symbols: [
+    { proName: 'OANDA:XAUUSD', title: 'XAUUSD' },
+    { proName: 'BITSTAMP:BTCUSD', title: 'BTCUSD' },
+    { proName: 'BITSTAMP:ETHUSD', title: 'ETHUSD' },
+    { proName: 'FX_IDC:EURUSD', title: 'EURUSD' },
+    { proName: 'FX_IDC:GBPUSD', title: 'GBPUSD' },
+    { proName: 'CAPITALCOM:US100', title: 'US100' },
+    { proName: 'CAPITALCOM:US30', title: 'US30' },
+    { proName: 'CAPITALCOM:US500', title: 'US500' }
+],
+
+                    showSymbolLogo: true,
+                    isTransparent: true,
+                    displayMode: 'adaptive',
+                    colorTheme: isDark ? 'dark' : 'light',
+                    locale: currentLang === 'zh' ? 'zh_CN' : (currentLang === 'en' ? 'en' : 'vi_VN')
+                });
+                container.appendChild(script);
+            }
+
+            function applyTheme(isDark, skipTicker) {
+                document.body.classList.toggle('dark-mode', isDark);
+                const icon = document.querySelector('#themeToggle i');
+                if (icon) {
+                    icon.className = isDark ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+                }
+                try {
+                    localStorage.setItem('haha_theme', isDark ? 'dark' : 'light');
+                } catch (e) {}
+                if (!skipTicker) renderTicker(isDark);
+            }
+
+            function applyLanguage(langCode, skipTicker) {
                 currentLang = translations[langCode] ? langCode : 'en';
                 const dict = translations[currentLang];
+                const langQuotes = quotes[currentLang] || quotes.en;
+
                 document.documentElement.lang = currentLang;
                 document.querySelectorAll('[data-i18n]').forEach(function (el) {
                     const key = el.getAttribute('data-i18n');
-                    if (dict[key]) el.textContent = dict[key];
+                    if (key === 'bioSlogan') {
+                        el.textContent = langQuotes[quoteIndex % langQuotes.length];
+                    } else if (dict[key]) {
+                        el.textContent = dict[key];
+                    }
                 });
+
                 document.querySelectorAll('.lang-btn').forEach(function (btn) {
                     btn.classList.toggle('active', btn.getAttribute('data-lang') === currentLang);
                 });
+
                 try {
                     localStorage.setItem('haha_lang', currentLang);
                 } catch (e) {}
+
+                if (!skipTicker) renderTicker(document.body.classList.contains('dark-mode'));
             }
 
-            applyLanguage(detectLanguage());
+            let savedTheme = 'light';
+            try {
+                savedTheme = localStorage.getItem('haha_theme') || 'light';
+            } catch (e) {}
+
+            currentLang = detectLanguage();
+            applyTheme(savedTheme === 'dark', true);
+            applyLanguage(currentLang, false);
 
             document.querySelectorAll('.lang-btn').forEach(function (btn) {
                 btn.addEventListener('click', function () {
-                    applyLanguage(btn.getAttribute('data-lang'));
+                    applyLanguage(btn.getAttribute('data-lang'), true);
+                });
+            });
+
+            document.getElementById('themeToggle').addEventListener('click', function () {
+                applyTheme(!document.body.classList.contains('dark-mode'), false);
+            });
+
+            const sloganEl = document.querySelector('[data-i18n="bioSlogan"]');
+            setInterval(function () {
+                const langQuotes = quotes[currentLang] || quotes.en;
+                quoteIndex = pickRandomQuoteIndex(langQuotes.length, quoteIndex);
+                if (sloganEl) {
+                    sloganEl.classList.add('is-fading');
+                    setTimeout(function () {
+                        sloganEl.textContent = langQuotes[quoteIndex];
+                        sloganEl.classList.remove('is-fading');
+                    }, 180);
+                }
+            }, 4500);
+
+            const toast = document.getElementById('toast');
+            let toastTimer = null;
+            function showToast(msg) {
+                toast.textContent = msg;
+                toast.classList.add('show');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(function () {
+                    toast.classList.remove('show');
+                }, 1800);
+            }
+
+            document.querySelectorAll('.copy-btn').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    const text = btn.getAttribute('data-copy');
+                    const doneMsg = (translations[currentLang] && translations[currentLang].copied) || 'Copied';
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        navigator.clipboard.writeText(text).then(function () {
+                            showToast(doneMsg + ': ' + text);
+                        }).catch(function () {
+                            showToast(text);
+                        });
+                    } else {
+                        showToast(text);
+                    }
                 });
             });
 
