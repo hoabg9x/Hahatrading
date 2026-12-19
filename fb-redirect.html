@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đang mở Fanpage HaHa Trading...</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .redirect-card {
+            width: 100%;
+            max-width: 420px;
+            background: rgba(255, 255, 255, 0.94);
+            border-radius: 24px;
+            padding: 28px 22px;
+            text-align: center;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.14);
+        }
+        .redirect-card h2 {
+            font-size: 19px;
+            margin-bottom: 10px;
+        }
+        .redirect-card p {
+            font-size: 14px;
+            line-height: 1.5;
+            color: #4a3530;
+            margin-bottom: 20px;
+        }
+        .redirect-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="profile-container">
+        <div class="redirect-card">
+            <img src="avatar.jpg" alt="HaHa Trading" class="avatar">
+            <h2>Đang chuyển về ứng dụng Facebook</h2>
+            <p id="statusText">Nếu ứng dụng Facebook không tự mở, hãy bấm nút bên dưới.</p>
+            <div class="redirect-actions">
+                <a id="openFbAppBtn" href="https://www.facebook.com/hahatrading" class="link-btn">
+                    <span>MỞ ỨNG DỤNG FACEBOOK</span>
+                </a>
+                <a href="https://www.facebook.com/hahatrading" target="_blank" rel="noopener noreferrer" class="link-btn">
+                    <span>MỞ TRÊN TRÌNH DUYỆT</span>
+                </a>
+                <a href="index.html" class="modal-close" style="font-size:14px;">Quay lại trang Bio</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            const webUrl = 'https://www.facebook.com/hahatrading';
+            const ua = navigator.userAgent || '';
+            const isAndroid = /Android/i.test(ua);
+            const isIOS = /iPhone|iPad|iPod/i.test(ua);
+            const openFbAppBtn = document.getElementById('openFbAppBtn');
+            const statusText = document.getElementById('statusText');
+
+            let appSchemeUrl = webUrl;
+            if (isAndroid) {
+                // Thử mở app Facebook qua intent; nếu máy không hỗ trợ thì fallback về web
+                appSchemeUrl = 'intent://facewebmodal/f?href=' + encodeURIComponent(webUrl) + '#Intent;scheme=fb;package=com.facebook.katana;S.browser_fallback_url=' + encodeURIComponent(webUrl) + ';end';
+            } else if (isIOS) {
+                appSchemeUrl = 'fb://facewebmodal/f?href=' + encodeURIComponent(webUrl);
+            }
+
+            openFbAppBtn.href = appSchemeUrl;
+
+            // Chỉ tự thử mở app nếu đang ở trình duyệt ngoài (không kẹt vòng lặp trong FB/IG in-app)
+            const isFbInApp = /FBAN|FBAV/i.test(ua);
+            if (!isFbInApp && (isAndroid || isIOS)) {
+                let redirected = false;
+                const timer = setTimeout(function () {
+                    if (!redirected && !document.hidden) {
+                        statusText.textContent = 'Không tự chuyển sang app được. Bấm "Mở ứng dụng Facebook" hoặc "Mở trên trình duyệt".';
+                    }
+                }, 1400);
+
+                document.addEventListener('visibilitychange', function () {
+                    if (document.hidden) {
+                        redirected = true;
+                        clearTimeout(timer);
+                    }
+                });
+
+                window.location.href = appSchemeUrl;
+            }
+        })();
+    </script>
+</body>
+</html>

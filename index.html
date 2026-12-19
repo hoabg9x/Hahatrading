@@ -77,110 +77,35 @@
         </div>
     </div>
 
-    <!-- Bảng gợi ý mở bằng trình duyệt khác -->
-    <div id="fbModal" class="modal-overlay" aria-hidden="true">
-        <div class="modal-box">
-            <h3>Mở bằng trình duyệt khác</h3>
-            <p id="modalHint">Trình duyệt trong ứng dụng đôi khi không mở được Fanpage. Hãy thử mở bằng Chrome/Safari hoặc sao chép liên kết.</p>
-            <div class="modal-actions">
-                <a id="openBrowserBtn" href="https://www.facebook.com/hahatrading" target="_blank" rel="noopener noreferrer" class="modal-btn modal-btn-primary">
-                    <i class="fa-solid fa-arrow-up-right-from-square"></i> Mở bằng Chrome / Safari
-                </a>
-                <button id="copyFbBtn" type="button" class="modal-btn modal-btn-copy">
-                    <i class="fa-regular fa-copy"></i> Sao chép link Fanpage
-                </button>
-                <a href="https://www.facebook.com/hahatrading" target="_blank" rel="noopener noreferrer" class="modal-btn modal-btn-secondary">
-                    Vẫn mở trực tiếp
-                </a>
-            </div>
-            <button id="closeFbModal" type="button" class="modal-close">Đóng</button>
-        </div>
-    </div>
-
     <script>
+           <script>
         (function () {
-            const fbUrl = 'https://www.facebook.com/hahatrading';
-            const fbHostPath = 'www.facebook.com/hahatrading';
             const ua = navigator.userAgent || '';
             const isAndroid = /Android/i.test(ua);
-            const isIOS = /iPhone|iPad|iPod/i.test(ua);
             const isInApp = /FBAN|FBAV|Instagram|TikTok|Zalo|Line|Messenger/i.test(ua);
-
-            const modal = document.getElementById('fbModal');
-            const hint = document.getElementById('modalHint');
-            const openBrowserBtn = document.getElementById('openBrowserBtn');
-            const copyBtn = document.getElementById('copyFbBtn');
-            const closeBtn = document.getElementById('closeFbModal');
-
-            if (isIOS && isInApp) {
-                hint.textContent = 'Trên iPhone, nếu nút dưới không tự mở Chrome, hãy bấm dấu ••• ở góc rồi chọn "Mở bằng Safari" hoặc sao chép link.';
-            }
+            const redirectAbsUrl = new URL('fb-redirect.html', window.location.href).href;
+            const redirectHostPath = redirectAbsUrl.replace(/^https?:\/\//i, '');
 
             document.querySelectorAll('.fb-link').forEach(function (link) {
                 link.addEventListener('click', function (e) {
                     if (!isInApp) return;
                     e.preventDefault();
-                    modal.classList.add('show');
-                    modal.setAttribute('aria-hidden', 'false');
+
+                    if (isAndroid) {
+                        window.location.href =
+                            'intent://' +
+                            redirectHostPath +
+                            '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' +
+                            encodeURIComponent(redirectAbsUrl) +
+                            ';end';
+                    } else {
+                        window.location.href = 'fb-redirect.html';
+                    }
                 });
-            });
-
-            openBrowserBtn.addEventListener('click', function (e) {
-                if (!isInApp) return;
-
-                if (isAndroid) {
-                    e.preventDefault();
-                    window.location.href = 'intent://' + fbHostPath + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(fbUrl) + ';end';
-                } else if (isIOS) {
-                    e.preventDefault();
-                    const chromeUrl = 'googlechromes://' + fbHostPath;
-                    const fallbackTimer = setTimeout(function () {
-                        window.open(fbUrl, '_blank', 'noopener,noreferrer');
-                    }, 900);
-
-                    window.location.href = chromeUrl;
-                    window.addEventListener('pagehide', function () {
-                        clearTimeout(fallbackTimer);
-                    }, { once: true });
-                }
-            });
-
-            copyBtn.addEventListener('click', function () {
-                const done = function () {
-                    copyBtn.innerHTML = '<i class="fa-solid fa-check"></i> Đã sao chép link!';
-                    setTimeout(function () {
-                        copyBtn.innerHTML = '<i class="fa-regular fa-copy"></i> Sao chép link Fanpage';
-                    }, 2000);
-                };
-
-                if (navigator.clipboard && navigator.clipboard.writeText) {
-                    navigator.clipboard.writeText(fbUrl).then(done).catch(fallbackCopy);
-                } else {
-                    fallbackCopy();
-                }
-
-                function fallbackCopy() {
-                    const temp = document.createElement('input');
-                    temp.value = fbUrl;
-                    document.body.appendChild(temp);
-                    temp.select();
-                    document.execCommand('copy');
-                    document.body.removeChild(temp);
-                    done();
-                }
-            });
-
-            function closeModal() {
-                modal.classList.remove('show');
-                modal.setAttribute('aria-hidden', 'true');
-            }
-
-            closeBtn.addEventListener('click', closeModal);
-            modal.addEventListener('click', function (e) {
-                if (e.target === modal) closeModal();
             });
         })();
     </script>
+
 
 </body>
 </html>
