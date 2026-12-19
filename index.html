@@ -1,109 +1,131 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hahatrading</title>
-    <!-- Logo hiển thị trên tab trình duyệt (Favicon) -->
-    <link rel="icon" type="image/png" href="logo.png">
-    <!-- Bộ icon Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <!-- Kết nối tới file CSS rời -->
+    <title>Đang mở Fanpage HaHa Trading...</title>
     <link rel="stylesheet" href="style.css">
-
+    <style>
+        .redirect-card {
+            width: 100%;
+            max-width: 420px;
+            background: rgba(255, 255, 255, 0.94);
+            border-radius: 24px;
+            padding: 28px 22px;
+            text-align: center;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.14);
+        }
+        .redirect-card h2 {
+            font-size: 19px;
+            margin-bottom: 10px;
+        }
+        .redirect-card p {
+            font-size: 14px;
+            line-height: 1.5;
+            color: #4a3530;
+            margin-bottom: 20px;
+        }
+        .redirect-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .copy-status {
+            min-height: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #2b140e;
+        }
+    </style>
 </head>
 <body>
-
     <div class="profile-container">
-        <!-- Ảnh đại diện lấy trực tiếp từ file avatar.jpg cùng thư mục -->
-        <img src="avatar.jpg" alt="Avatar" class="avatar">
-        
-        <h1 class="username">HAHATRADING FOREX</h1>
-        <p class="bio">Kỷ luật là sức mạnh</p>
-        <p class="bio">SĐT: 0979454401<br>Gmail: Toihoangvanhoa@gmail.com</p>
-
-        <!-- Hàng icon nhỏ -->
-        <div class="social-row">
-            <a href="https://www.tiktok.com/@hahatrading_forex" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
-                <i class="fa-brands fa-tiktok"></i>
-            </a>
-            <a href="https://www.instagram.com/_haha.hvh99/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-                <i class="fa-brands fa-instagram"></i>
-            </a>
-            <a href="https://www.youtube.com/@hahatrading_forex" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
-                <i class="fa-brands fa-youtube"></i>
-            </a>
-            <a href="https://www.facebook.com/hahatrading" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="fb-link">
-                <i class="fa-brands fa-facebook"></i>
-            </a>
-            <a href="https://zalo.me/0979454401" target="_blank" rel="noopener noreferrer" aria-label="Zalo">
-                <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true" style="display: block;">
-                    <path d="M12 2C6.48 2 2 6.03 2 11c0 2.75 1.37 5.21 3.53 6.85-.14 1.38-.68 2.86-1.45 3.85-.16.21.02.5.28.44 1.88-.42 3.84-1.26 5.19-1.99.8.19 1.62.29 2.45.29 5.52 0 10-4.03 10-9s-4.48-9-10-9zm-1.2 11.4H7.4c-.34 0-.52-.4-.31-.67l2.53-3.23H7.75a.55.55 0 0 1 0-1.1h3.05c.34 0 .52.4.31.67l-2.53 3.23h2.22a.55.55 0 0 1 0 1.1zm2.85 0a.55.55 0 0 1-.55-.55V8.95a.55.55 0 0 1 1.1 0v3.9c0 .3-.25.55-.55.55zm3.3.1a2.15 2.15 0 1 1 0-4.3 2.15 2.15 0 0 1 0 4.3zm0-3.2a1.05 1.05 0 1 0 0 2.1 1.05 1.05 0 0 0 0-2.1z"/>
-                </svg>
-            </a>
-        </div>
-
-        <!-- Danh sách các nút liên kết -->
-        <div class="links-list">
-            <a href="https://www.instagram.com/_haha.hvh99/" target="_blank" rel="noopener noreferrer" class="link-btn">
-                <span class="btn-icon"><i class="fa-brands fa-instagram"></i></span>
-                <span>INSTAGRAM</span>
-            </a>
-
-            <a href="https://www.tiktok.com/@hahatrading_forex" target="_blank" rel="noopener noreferrer" class="link-btn">
-                <span class="btn-icon"><i class="fa-brands fa-tiktok"></i></span>
-                <span>TIKTOK</span>
-            </a>
-
-            <a href="https://www.youtube.com/@hahatrading_forex" target="_blank" rel="noopener noreferrer" class="link-btn">
-                <span class="btn-icon"><i class="fa-brands fa-youtube"></i></span>
-                <span>YOUTUBE</span>
-            </a>
-
-            <a href="https://www.facebook.com/hahatrading" target="_blank" rel="noopener noreferrer" class="link-btn fb-link">
-                <span class="btn-icon"><i class="fa-brands fa-facebook-f"></i></span>
-                <span>FANPAGE</span>
-            </a>
-
-            <a href="https://zalo.me/0979454401" target="_blank" rel="noopener noreferrer" class="link-btn">
-                <span class="btn-icon">
-                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" style="display: block;">
-                        <path d="M12 2C6.48 2 2 6.03 2 11c0 2.75 1.37 5.21 3.53 6.85-.14 1.38-.68 2.86-1.45 3.85-.16.21.02.5.28.44 1.88-.42 3.84-1.26 5.19-1.99.8.19 1.62.29 2.45.29 5.52 0 10-4.03 10-9s-4.48-9-10-9zm-1.2 11.4H7.4c-.34 0-.52-.4-.31-.67l2.53-3.23H7.75a.55.55 0 0 1 0-1.1h3.05c.34 0 .52.4.31.67l-2.53 3.23h2.22a.55.55 0 0 1 0 1.1zm2.85 0a.55.55 0 0 1-.55-.55V8.95a.55.55 0 0 1 1.1 0v3.9c0 .3-.25.55-.55.55zm3.3.1a2.15 2.15 0 1 1 0-4.3 2.15 2.15 0 0 1 0 4.3zm0-3.2a1.05 1.05 0 1 0 0 2.1 1.05 1.05 0 0 0 0-2.1z"/>
-                    </svg>
-                </span>
-                <span>ZALO</span>
-            </a>
+        <div class="redirect-card">
+            <img src="avatar.jpg" alt="HaHa Trading" class="avatar">
+            <h2>Mở Fanpage HaHa Trading</h2>
+            <p id="statusText">Trình duyệt trong ứng dụng Facebook đôi khi không mở được trực tiếp. Hãy thử mở ứng dụng, mở web hoặc sao chép link.</p>
+            <div class="redirect-actions">
+                <a id="openFbAppBtn" href="https://www.facebook.com/hahatrading" class="link-btn">
+                    <span>MỞ ỨNG DỤNG FACEBOOK</span>
+                </a>
+                <a id="openWebBtn" href="https://www.facebook.com/hahatrading" rel="noopener noreferrer" class="link-btn">
+                    <span>MỞ TRÊN TRÌNH DUYỆT</span>
+                </a>
+                <button id="copyLinkBtn" type="button" class="link-btn" style="border-width:2px; cursor:pointer;">
+                    <span>SAO CHÉP LINK FANPAGE</span>
+                </button>
+                <div id="copyStatus" class="copy-status"></div>
+                <a href="index.html" class="modal-close" style="font-size:14px;">Quay lại trang Bio</a>
+            </div>
         </div>
     </div>
 
     <script>
         (function () {
+            const webUrl = 'https://www.facebook.com/hahatrading';
             const ua = navigator.userAgent || '';
             const isAndroid = /Android/i.test(ua);
-            const isInApp = /FBAN|FBAV|Instagram|TikTok|Zalo|Line|Messenger/i.test(ua);
-            const redirectAbsUrl = new URL('fb-redirect.html', window.location.href).href;
-            const redirectHostPath = redirectAbsUrl.replace(/^https?:\/\//i, '');
+            const isIOS = /iPhone|iPad|iPod/i.test(ua);
+            const isFbInApp = /FBAN|FBAV/i.test(ua);
 
-            document.querySelectorAll('.fb-link').forEach(function (link) {
-                link.addEventListener('click', function (e) {
-                    if (!isInApp) return;
+            const openFbAppBtn = document.getElementById('openFbAppBtn');
+            const openWebBtn = document.getElementById('openWebBtn');
+            const copyLinkBtn = document.getElementById('copyLinkBtn');
+            const copyStatus = document.getElementById('copyStatus');
+            const statusText = document.getElementById('statusText');
+
+            openWebBtn.href = webUrl;
+
+            if (isIOS && isFbInApp) {
+                statusText.textContent = 'Trên iPhone, nút mở app thường bị trình duyệt Facebook chặn. Bấm "Sao chép link Fanpage" rồi dán vào Safari/Chrome.';
+            }
+
+            openFbAppBtn.addEventListener('click', function (e) {
+                if (isAndroid) {
                     e.preventDefault();
+                    window.location.href =
+                        'intent://www.facebook.com/hahatrading#Intent;scheme=https;package=com.facebook.katana;S.browser_fallback_url=' +
+                        encodeURIComponent(webUrl) +
+                        ';end';
+                } else if (isIOS) {
+                    // Thử mở app Facebook; nếu không phản hồi sau 1.2s thì gợi ý sao chép/mở web
+                    e.preventDefault();
+                    const start = Date.now();
+                    window.location.href = 'fb://profile';
+                    setTimeout(function () {
+                        if (!document.hidden && Date.now() - start >= 1100) {
+                            statusText.textContent = 'iPhone không cho mở thẳng Fanpage qua liên kết này. Hãy sao chép link và mở bằng Safari/Chrome.';
+                        }
+                    }, 1200);
+                }
+            });
 
-                    if (isAndroid) {
-                        window.location.href =
-                            'intent://' +
-                            redirectHostPath +
-                            '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' +
-                            encodeURIComponent(redirectAbsUrl) +
-                            ';end';
-                    } else {
-                        window.location.href = 'fb-redirect.html';
-                    }
-                });
+            openWebBtn.addEventListener('click', function (e) {
+                e.preventDefault();
+                window.location.replace(webUrl);
+            });
+
+            copyLinkBtn.addEventListener('click', function () {
+                const showDone = function () {
+                    copyStatus.textContent = 'Đã sao chép: ' + webUrl;
+                };
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(webUrl).then(showDone).catch(fallbackCopy);
+                } else {
+                    fallbackCopy();
+                }
+
+                function fallbackCopy() {
+                    const input = document.createElement('input');
+                    input.value = webUrl;
+                    document.body.appendChild(input);
+                    input.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(input);
+                    showDone();
+                }
             });
         })();
     </script>
-
 </body>
 </html>
