@@ -62,7 +62,6 @@ body.light-mode .social-row a {
     color: #0f172a;
 }
 
-
 body {
     min-height: 100vh;
     background-image: var(--bg-gradient);
@@ -840,6 +839,7 @@ body.light-mode .link-btn.is-tt:hover .btn-icon {
         line-height: 1.4;
     }
 }
+
 /* Dải accent mảnh ở cạnh trái các nút */
 .link-btn {
     overflow: hidden;
@@ -897,6 +897,7 @@ body.light-mode .link-btn.is-tt:hover .btn-icon {
         width: 3px;
     }
 }
+
 /* Sửa lỗi chữ trắng trên nền trắng ở trang fb-redirect.html */
 body.light-mode .redirect-card h2,
 body.light-mode .redirect-card .copy-link-btn,
@@ -934,3 +935,4 @@ body.light-mode .redirect-card .back-bio-link:hover {
 .redirect-actions {
     width: 100%;
 }
+```[cite: 2, 3, 4]

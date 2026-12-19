@@ -190,6 +190,8 @@
 
     <script>
         (function () {
+            const THEME_KEY = 'haha_theme_v4';
+
             const quotes = {
                 vi: [
                     'Kỷ luật là sức mạnh',
@@ -348,7 +350,7 @@
                     icon.className = isLight ? 'fa-solid fa-moon' : 'fa-solid fa-sun';
                 }
                 try {
-                    localStorage.setItem('haha_theme', isLight ? 'light' : 'dark');
+                    localStorage.setItem(THEME_KEY, isLight ? 'light' : 'dark');
                 } catch (e) {}
                 if (!skipTicker) renderTicker(isLight);
             }
@@ -380,10 +382,16 @@
                 if (!skipTicker) renderTicker(document.body.classList.contains('light-mode'));
             }
 
-            let savedTheme = 'dark';
+            let savedTheme = 'light';
             try {
-                savedTheme = localStorage.getItem('haha_theme') || 'dark';
-            } catch (e) {}
+                savedTheme = localStorage.getItem(THEME_KEY);
+                if (!savedTheme) {
+                    savedTheme = 'light';
+                    localStorage.setItem(THEME_KEY, 'light');
+                }
+            } catch (e) {
+                savedTheme = 'light';
+            }
 
             currentLang = detectLanguage();
             applyTheme(savedTheme === 'light', true);

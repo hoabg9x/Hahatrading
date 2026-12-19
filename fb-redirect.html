@@ -178,6 +178,7 @@
 
     <script>
         (function () {
+            const THEME_KEY = 'haha_theme_v4';
             const fbUrl = 'https://www.facebook.com/hahatrading';
             const fbHostPath = 'www.facebook.com/hahatrading';
             const ua = navigator.userAgent || '';
@@ -214,9 +215,9 @@
                 }
             };
 
-            let savedTheme = 'dark';
+            let savedTheme = 'light';
             try {
-                savedTheme = localStorage.getItem('haha_theme') || 'dark';
+                savedTheme = localStorage.getItem(THEME_KEY) || 'light';
             } catch (e) {}
             document.body.classList.toggle('light-mode', savedTheme === 'light');
 
