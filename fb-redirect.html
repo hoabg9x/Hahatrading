@@ -43,13 +43,10 @@
         <div class="redirect-card">
             <img src="avatar.jpg" alt="HaHa Trading" class="avatar">
             <h2>Mở Fanpage bằng trình duyệt</h2>
-            <p id="statusText">Chọn trình duyệt bên dưới để mở Fanpage HaHa Trading.</p>
+            <p id="statusText">Nhấn giữ vào nút trình duyệt bên dưới để mở Fanpage HaHa Trading.</p>
             <div class="redirect-actions">
                 <a id="openChromeBtn" href="https://www.facebook.com/hahatrading" class="link-btn">
-                    <span>MỞ BẰNG CHROME</span>
-                </a>
-                <a id="openSafariBtn" href="https://www.facebook.com/hahatrading" class="link-btn">
-                    <span>MỞ BẰNG SAFARI</span>
+                    <span>MỞ BẰNG Trình duyệt</span>
                 </a>
                 <div id="statusNote" class="status-note"></div>
                 <a href="index.html" class="modal-close" style="font-size:14px;">Quay lại trang Bio</a>
@@ -89,17 +86,6 @@
                     copyFallback();
                     statusNote.textContent = 'Đang thử mở Chrome... Nếu không mở được, hãy dán link đã sao chép vào Chrome.';
                     window.location.href = 'googlechromes://' + fbHostPath;
-                } else {
-                    window.location.href = fbUrl;
-                }
-            });
-
-            openSafariBtn.addEventListener('click', function (e) {
-                e.preventDefault();
-                copyFallback();
-                if (isIOS) {
-                    statusText.textContent = 'iPhone không cho web tự ép mở Safari từ trong ứng dụng.';
-                    statusNote.textContent = 'Đã sao chép link. Bấm ••• hoặc nút Chia sẻ ở thanh dưới để mở bằng Safari.';
                 } else {
                     window.location.href = fbUrl;
                 }
