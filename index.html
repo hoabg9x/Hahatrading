@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
-   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Hahatrading</title>
     <link rel="icon" type="image/png" href="logo.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -45,7 +45,9 @@
             </div>
 
             <button type="button" id="qrToggle" class="theme-toggle" aria-label="Show QR Code" title="QR Code">
-                <i class="fa-solid fa-qrcode"></i>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                    <path d="M3 3h8v8H3V3zm2 2v4h4V5H5zm8-2h8v8h-8V3zm2 2v4h4V5h-4zM3 13h8v8H3v-8zm2 2v4h4v-4H5zm10 0h2v2h-2v-2zm4 0h2v4h-2v-4zm-4 4h2v2h-2v-2zm2-2h2v2h-2v-2z"/>
+                </svg>
             </button>
 
             <button type="button" id="themeToggle" class="theme-toggle" aria-label="Toggle light/dark mode" title="Light / Dark mode">
@@ -67,23 +69,29 @@
         <!-- Quote tự động đổi ngẫu nhiên sau mỗi 4.5 giây -->
         <p class="bio quote-auto" data-i18n="bioSlogan">Kỷ luật là sức mạnh</p>
 
-        <!-- Liên hệ + Copy nhanh -->
+        <!-- Liên hệ thao tác nhanh + Copy -->
         <div class="contact-box">
             <div class="contact-row">
-                <span><span data-i18n="phoneLabel">SĐT</span>: <strong>0979454401</strong></span>
+                <a href="tel:0979454401" class="contact-link">
+                    <i class="fa-solid fa-phone contact-mini-icon"></i>
+                    <span><span data-i18n="phoneLabel">SĐT</span>: <strong>0979454401</strong></span>
+                </a>
                 <button type="button" class="copy-btn" data-copy="0979454401" aria-label="Copy phone">
                     <i class="fa-regular fa-copy"></i>
                 </button>
             </div>
             <div class="contact-row">
-                <span>Gmail: <strong>Toihoangvanhoa@gmail.com</strong></span>
+                <a href="mailto:Toihoangvanhoa@gmail.com" class="contact-link">
+                    <i class="fa-regular fa-envelope contact-mini-icon"></i>
+                    <span>Gmail: <strong>Toihoangvanhoa@gmail.com</strong></span>
+                </a>
                 <button type="button" class="copy-btn" data-copy="Toihoangvanhoa@gmail.com" aria-label="Copy email">
                     <i class="fa-regular fa-copy"></i>
                 </button>
             </div>
         </div>
 
-        <!-- Trạng thái phiên giao dịch Forex (Tokyo / London / New York) -->
+        <!-- Trạng thái phiên giao dịch Forex -->
         <div class="session-bar" id="sessionBar" aria-live="polite">
             <span class="session-dot" id="sessionDot"></span>
             <span class="session-text" id="sessionText">Đang tải phiên giao dịch...</span>
@@ -92,21 +100,21 @@
         <!-- TradingView Ticker Tape -->
         <div class="ticker-wrapper" id="tickerContainer"></div>
 
-        <!-- Hàng icon nhỏ -->
+        <!-- Hàng icon nhỏ có màu nhận diện khi hover -->
         <div class="social-row">
-            <a href="https://www.tiktok.com/@hahatrading_forex" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+            <a href="https://www.tiktok.com/@hahatrading_forex" target="_blank" rel="noopener noreferrer" aria-label="TikTok" class="social-tt">
                 <i class="fa-brands fa-tiktok"></i>
             </a>
-            <a href="https://www.instagram.com/_haha.hvh99/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <a href="https://www.instagram.com/_haha.hvh99/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="social-ig">
                 <i class="fa-brands fa-instagram"></i>
             </a>
-            <a href="https://www.youtube.com/@hahatrading_forex" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+            <a href="https://www.youtube.com/@hahatrading_forex" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="social-yt">
                 <i class="fa-brands fa-youtube"></i>
             </a>
-            <a href="https://www.facebook.com/hahatrading" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="fb-link">
+            <a href="https://www.facebook.com/hahatrading" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="fb-link social-fb">
                 <i class="fa-brands fa-facebook"></i>
             </a>
-            <a href="https://zalo.me/0979454401" target="_blank" rel="noopener noreferrer" aria-label="Zalo">
+            <a href="https://zalo.me/0979454401" target="_blank" rel="noopener noreferrer" aria-label="Zalo" class="social-zl">
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" style="display: block;">
                     <path d="M12 2C6.48 2 2 6.03 2 11c0 2.75 1.37 5.21 3.53 6.85-.14 1.38-.68 2.86-1.45 3.85-.16.21.02.5.28.44 1.88-.42 3.84-1.26 5.19-1.99.8.19 1.62.29 2.45.29 5.52 0 10-4.03 10-9s-4.48-9-10-9zm-1.2 11.4H7.4c-.34 0-.52-.4-.31-.67l2.53-3.23H7.75a.55.55 0 0 1 0-1.1h3.05c.34 0 .52.4.31.67l-2.53 3.23h2.22a.55.55 0 0 1 0 1.1zm2.85 0a.55.55 0 0 1-.55-.55V8.95a.55.55 0 0 1 1.1 0v3.9c0 .3-.25.55-.55.55zm3.3.1a2.15 2.15 0 1 1 0-4.3 2.15 2.15 0 0 1 0 4.3zm0-3.2a1.05 1.05 0 1 0 0 2.1 1.05 1.05 0 0 0 0-2.1z"/>
                 </svg>
@@ -118,30 +126,33 @@
             <a href="https://hoabg9x.github.io/tinhlot/" target="_blank" rel="noopener noreferrer" class="link-btn link-btn--featured">
                 <span class="btn-icon"><i class="fa-solid fa-calculator"></i></span>
                 <span data-i18n="lotBtn">CÔNG CỤ TÍNH LOT SIZE</span>
-                <span class="btn-badge">TOOL</span>
+                <span class="btn-featured-right">
+                    <span class="btn-badge">TOOL</span>
+                    <i class="fa-solid fa-arrow-right btn-arrow"></i>
+                </span>
             </a>
 
-            <a href="https://www.instagram.com/_haha.hvh99/" target="_blank" rel="noopener noreferrer" class="link-btn">
+            <a href="https://www.instagram.com/_haha.hvh99/" target="_blank" rel="noopener noreferrer" class="link-btn is-ig">
                 <span class="btn-icon"><i class="fa-brands fa-instagram"></i></span>
                 <span data-i18n="instagramBtn">INSTAGRAM</span>
             </a>
 
-            <a href="https://www.tiktok.com/@hahatrading_forex" target="_blank" rel="noopener noreferrer" class="link-btn">
+            <a href="https://www.tiktok.com/@hahatrading_forex" target="_blank" rel="noopener noreferrer" class="link-btn is-tt">
                 <span class="btn-icon"><i class="fa-brands fa-tiktok"></i></span>
                 <span data-i18n="tiktokBtn">TIKTOK</span>
             </a>
 
-            <a href="https://www.youtube.com/@hahatrading_forex" target="_blank" rel="noopener noreferrer" class="link-btn">
+            <a href="https://www.youtube.com/@hahatrading_forex" target="_blank" rel="noopener noreferrer" class="link-btn is-yt">
                 <span class="btn-icon"><i class="fa-brands fa-youtube"></i></span>
                 <span data-i18n="youtubeBtn">YOUTUBE</span>
             </a>
 
-            <a href="https://www.facebook.com/hahatrading" target="_blank" rel="noopener noreferrer" class="link-btn fb-link">
+            <a href="https://www.facebook.com/hahatrading" target="_blank" rel="noopener noreferrer" class="link-btn fb-link is-fb">
                 <span class="btn-icon"><i class="fa-brands fa-facebook-f"></i></span>
                 <span data-i18n="fanpageBtn">FACEBOOK PAGE</span>
             </a>
 
-            <a href="https://zalo.me/0979454401" target="_blank" rel="noopener noreferrer" class="link-btn">
+            <a href="https://zalo.me/0979454401" target="_blank" rel="noopener noreferrer" class="link-btn is-zl">
                 <span class="btn-icon">
                     <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" style="display: block;">
                         <path d="M12 2C6.48 2 2 6.03 2 11c0 2.75 1.37 5.21 3.53 6.85-.14 1.38-.68 2.86-1.45 3.85-.16.21.02.5.28.44 1.88-.42 3.84-1.26 5.19-1.99.8.19 1.62.29 2.45.29 5.52 0 10-4.03 10-9s-4.48-9-10-9zm-1.2 11.4H7.4c-.34 0-.52-.4-.31-.67l2.53-3.23H7.75a.55.55 0 0 1 0-1.1h3.05c.34 0 .52.4.31.67l-2.53 3.23h2.22a.55.55 0 0 1 0 1.1zm2.85 0a.55.55 0 0 1-.55-.55V8.95a.55.55 0 0 1 1.1 0v3.9c0 .3-.25.55-.55.55zm3.3.1a2.15 2.15 0 1 1 0-4.3 2.15 2.15 0 0 1 0 4.3zm0-3.2a1.05 1.05 0 1 0 0 2.1 1.05 1.05 0 0 0 0-2.1z"/>
@@ -275,18 +286,16 @@
                 return 'en';
             }
 
-            // Cập nhật trạng thái phiên giao dịch theo giờ UTC
             function updateMarketSession() {
                 const sessionBar = document.getElementById('sessionBar');
                 const sessionText = document.getElementById('sessionText');
                 if (!sessionBar || !sessionText) return;
 
                 const now = new Date();
-                const day = now.getUTCDay(); // 0=CN, 6=T7
+                const day = now.getUTCDay();
                 const hour = now.getUTCHours() + now.getUTCMinutes() / 60;
                 const t = translations[currentLang] || translations.en;
 
-                // Đóng cửa cuối tuần: từ 22:00 UTC Thứ 6 đến 22:00 UTC Chủ nhật
                 const isWeekend = (day === 6) || (day === 5 && hour >= 22) || (day === 0 && hour < 22);
                 if (isWeekend) {
                     sessionBar.classList.add('is-closed');
@@ -298,10 +307,7 @@
                 if (hour >= 0 && hour < 9) openSessions.push('Tokyo');
                 if (hour >= 8 && hour < 17) openSessions.push('London');
                 if (hour >= 13 && hour < 22) openSessions.push('New York');
-
-                if (openSessions.length === 0) {
-                    openSessions.push('Sydney');
-                }
+                if (openSessions.length === 0) openSessions.push('Sydney');
 
                 sessionBar.classList.remove('is-closed');
                 sessionText.textContent = t.sessionOpenPrefix + openSessions.join(' & ');
