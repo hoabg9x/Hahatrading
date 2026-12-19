@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Hahatrading</title>
     <link rel="icon" type="image/png" href="logo.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -11,7 +11,7 @@
 <body>
 
     <div class="profile-container">
-        <!-- Thanh điều khiển: Ngôn ngữ + Dark Mode -->
+        <!-- Thanh điều khiển: Ngôn ngữ + QR Code + Light/Dark Mode -->
         <div class="top-controls">
             <div class="lang-switcher" role="group" aria-label="Language switcher">
                 <button type="button" class="lang-btn" data-lang="vi">
@@ -44,15 +44,25 @@
                 </button>
             </div>
 
-            <button type="button" id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode" title="Dark / Light mode">
-                <i class="fa-solid fa-moon"></i>
+            <button type="button" id="qrToggle" class="theme-toggle" aria-label="Show QR Code" title="QR Code">
+                <i class="fa-solid fa-qrcode"></i>
+            </button>
+
+            <button type="button" id="themeToggle" class="theme-toggle" aria-label="Toggle light/dark mode" title="Light / Dark mode">
+                <i class="fa-solid fa-sun"></i>
             </button>
         </div>
 
         <!-- Ảnh đại diện -->
         <img src="avatar.jpg" alt="Avatar" class="avatar">
 
-        <h1 class="username">HAHATRADING FOREX</h1>
+        <!-- Tên + Badge tích xanh -->
+        <h1 class="username">
+            HAHATRADING FOREX
+            <span class="verified-badge" title="Verified">
+                <i class="fa-solid fa-circle-check"></i>
+            </span>
+        </h1>
 
         <!-- Quote tự động đổi ngẫu nhiên sau mỗi 4.5 giây -->
         <p class="bio quote-auto" data-i18n="bioSlogan">Kỷ luật là sức mạnh</p>
@@ -71,6 +81,12 @@
                     <i class="fa-regular fa-copy"></i>
                 </button>
             </div>
+        </div>
+
+        <!-- Trạng thái phiên giao dịch Forex (Tokyo / London / New York) -->
+        <div class="session-bar" id="sessionBar" aria-live="polite">
+            <span class="session-dot" id="sessionDot"></span>
+            <span class="session-text" id="sessionText">Đang tải phiên giao dịch...</span>
         </div>
 
         <!-- TradingView Ticker Tape -->
@@ -135,7 +151,28 @@
             </a>
         </div>
 
-       
+        <p class="disclaimer" data-i18n="disclaimer">
+            Chia sẻ kiến thức &amp; công cụ quản lý vốn. Giao dịch đòn bẩy luôn có rủi ro.
+        </p>
+    </div>
+
+    <!-- Modal QR Code -->
+    <div id="qrModal" class="qr-modal" role="dialog" aria-modal="true" aria-labelledby="qrTitle" hidden>
+        <div class="qr-modal-backdrop" id="qrBackdrop"></div>
+        <div class="qr-modal-card">
+            <button type="button" id="qrClose" class="qr-close-btn" aria-label="Close">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3 id="qrTitle" data-i18n="qrTitle">Quét mã để mở Bio</h3>
+            <p class="qr-sub" id="qrUrlText"></p>
+            <div class="qr-frame">
+                <img id="qrImage" src="" alt="QR Code HaHa Trading Bio">
+            </div>
+            <button type="button" id="qrCopyLinkBtn" class="qr-copy-btn">
+                <i class="fa-regular fa-copy"></i>
+                <span data-i18n="qrCopyBtn">Sao chép link Bio</span>
+            </button>
+        </div>
     </div>
 
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
@@ -173,7 +210,11 @@
                     youtubeBtn: 'YOUTUBE',
                     fanpageBtn: 'FACEBOOK PAGE',
                     zaloBtn: 'ZALO',
-                    disclaimer: 'Chia sẻ kiến thức & công cụ quản lý vốn. Giao dịch đòn bẩy luôn có rủi ro.'
+                    disclaimer: 'Chia sẻ kiến thức & công cụ quản lý vốn. Giao dịch đòn bẩy luôn có rủi ro.',
+                    qrTitle: 'Quét mã để mở Bio',
+                    qrCopyBtn: 'Sao chép link Bio',
+                    weekendClosed: 'Cuối tuần · Thị trường Forex tạm đóng',
+                    sessionOpenPrefix: 'Đang mở: '
                 },
                 en: {
                     phoneLabel: 'Phone',
@@ -184,18 +225,26 @@
                     youtubeBtn: 'YOUTUBE',
                     fanpageBtn: 'FACEBOOK PAGE',
                     zaloBtn: 'ZALO',
-                    disclaimer: 'Educational content & risk management tools. Leveraged trading involves risk.'
+                    disclaimer: 'Educational content & risk management tools. Leveraged trading involves risk.',
+                    qrTitle: 'Scan to open Bio',
+                    qrCopyBtn: 'Copy Bio link',
+                    weekendClosed: 'Weekend · Forex market closed',
+                    sessionOpenPrefix: 'Open: '
                 },
                 zh: {
                     phoneLabel: '电话',
                     copied: '已复制',
                     lotBtn: '仓位手数计算器',
-                    instagramBtn: '照片墙',
-                    tiktokBtn: '抖音',
-                    youtubeBtn: '油管',
-                    fanpageBtn: '脸书主页',
-                    zaloBtn: '扎洛',
-                    disclaimer: '仅供学习交流与风险管理工具参考。杠杆交易存在风险。'
+                    instagramBtn: 'INSTAGRAM',
+                    tiktokBtn: 'TIKTOK',
+                    youtubeBtn: 'YOUTUBE',
+                    fanpageBtn: 'FACEBOOK PAGE',
+                    zaloBtn: 'ZALO',
+                    disclaimer: '仅供学习交流与风险管理工具参考。杠杆交易存在风险。',
+                    qrTitle: '扫码打开主页',
+                    qrCopyBtn: '复制主页链接',
+                    weekendClosed: '周末 · 外汇市场休市',
+                    sessionOpenPrefix: '交易中: '
                 }
             };
 
@@ -226,7 +275,39 @@
                 return 'en';
             }
 
-            function renderTicker(isDark) {
+            // Cập nhật trạng thái phiên giao dịch theo giờ UTC
+            function updateMarketSession() {
+                const sessionBar = document.getElementById('sessionBar');
+                const sessionText = document.getElementById('sessionText');
+                if (!sessionBar || !sessionText) return;
+
+                const now = new Date();
+                const day = now.getUTCDay(); // 0=CN, 6=T7
+                const hour = now.getUTCHours() + now.getUTCMinutes() / 60;
+                const t = translations[currentLang] || translations.en;
+
+                // Đóng cửa cuối tuần: từ 22:00 UTC Thứ 6 đến 22:00 UTC Chủ nhật
+                const isWeekend = (day === 6) || (day === 5 && hour >= 22) || (day === 0 && hour < 22);
+                if (isWeekend) {
+                    sessionBar.classList.add('is-closed');
+                    sessionText.textContent = t.weekendClosed;
+                    return;
+                }
+
+                const openSessions = [];
+                if (hour >= 0 && hour < 9) openSessions.push('Tokyo');
+                if (hour >= 8 && hour < 17) openSessions.push('London');
+                if (hour >= 13 && hour < 22) openSessions.push('New York');
+
+                if (openSessions.length === 0) {
+                    openSessions.push('Sydney');
+                }
+
+                sessionBar.classList.remove('is-closed');
+                sessionText.textContent = t.sessionOpenPrefix + openSessions.join(' & ');
+            }
+
+            function renderTicker(isLight) {
                 const container = document.getElementById('tickerContainer');
                 if (!container) return;
                 container.innerHTML = '';
@@ -235,36 +316,35 @@
                 script.src = 'https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js';
                 script.async = true;
                 script.textContent = JSON.stringify({
-                   symbols: [
-    { proName: 'OANDA:XAUUSD', title: 'XAUUSD' },
-    { proName: 'BITSTAMP:BTCUSD', title: 'BTCUSD' },
-    { proName: 'BITSTAMP:ETHUSD', title: 'ETHUSD' },
-    { proName: 'FX_IDC:EURUSD', title: 'EURUSD' },
-    { proName: 'FX_IDC:GBPUSD', title: 'GBPUSD' },
-    { proName: 'CAPITALCOM:US100', title: 'US100' },
-    { proName: 'CAPITALCOM:US30', title: 'US30' },
-    { proName: 'CAPITALCOM:US500', title: 'US500' }
-],
-
+                    symbols: [
+                        { proName: 'OANDA:XAUUSD', title: 'XAUUSD' },
+                        { proName: 'BITSTAMP:BTCUSD', title: 'BTCUSD' },
+                        { proName: 'BITSTAMP:ETHUSD', title: 'ETHUSD' },
+                        { proName: 'FX_IDC:EURUSD', title: 'EURUSD' },
+                        { proName: 'FX_IDC:GBPUSD', title: 'GBPUSD' },
+                        { proName: 'CAPITALCOM:US100', title: 'US100' },
+                        { proName: 'CAPITALCOM:US30', title: 'US30' },
+                        { proName: 'CAPITALCOM:US500', title: 'US500' }
+                    ],
                     showSymbolLogo: true,
                     isTransparent: true,
                     displayMode: 'adaptive',
-                    colorTheme: isDark ? 'dark' : 'light',
+                    colorTheme: isLight ? 'light' : 'dark',
                     locale: currentLang === 'zh' ? 'zh_CN' : (currentLang === 'en' ? 'en' : 'vi_VN')
                 });
                 container.appendChild(script);
             }
 
-            function applyTheme(isDark, skipTicker) {
-                document.body.classList.toggle('dark-mode', isDark);
+            function applyTheme(isLight, skipTicker) {
+                document.body.classList.toggle('light-mode', isLight);
                 const icon = document.querySelector('#themeToggle i');
                 if (icon) {
-                    icon.className = isDark ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+                    icon.className = isLight ? 'fa-solid fa-moon' : 'fa-solid fa-sun';
                 }
                 try {
-                    localStorage.setItem('haha_theme', isDark ? 'dark' : 'light');
+                    localStorage.setItem('haha_theme', isLight ? 'light' : 'dark');
                 } catch (e) {}
-                if (!skipTicker) renderTicker(isDark);
+                if (!skipTicker) renderTicker(isLight);
             }
 
             function applyLanguage(langCode, skipTicker) {
@@ -290,17 +370,19 @@
                     localStorage.setItem('haha_lang', currentLang);
                 } catch (e) {}
 
-                if (!skipTicker) renderTicker(document.body.classList.contains('dark-mode'));
+                updateMarketSession();
+                if (!skipTicker) renderTicker(document.body.classList.contains('light-mode'));
             }
 
-            let savedTheme = 'light';
+            let savedTheme = 'dark';
             try {
-                savedTheme = localStorage.getItem('haha_theme') || 'light';
+                savedTheme = localStorage.getItem('haha_theme') || 'dark';
             } catch (e) {}
 
             currentLang = detectLanguage();
-            applyTheme(savedTheme === 'dark', true);
+            applyTheme(savedTheme === 'light', true);
             applyLanguage(currentLang, false);
+            setInterval(updateMarketSession, 60000);
 
             document.querySelectorAll('.lang-btn').forEach(function (btn) {
                 btn.addEventListener('click', function () {
@@ -309,7 +391,7 @@
             });
 
             document.getElementById('themeToggle').addEventListener('click', function () {
-                applyTheme(!document.body.classList.contains('dark-mode'), false);
+                applyTheme(!document.body.classList.contains('light-mode'), false);
             });
 
             const sloganEl = document.querySelector('[data-i18n="bioSlogan"]');
@@ -336,20 +418,73 @@
                 }, 1800);
             }
 
+            function flashCheckIcon(btn) {
+                const icon = btn.querySelector('i');
+                if (!icon) return;
+                btn.classList.add('is-copied');
+                icon.className = 'fa-solid fa-check';
+                clearTimeout(btn._copyTimer);
+                btn._copyTimer = setTimeout(function () {
+                    btn.classList.remove('is-copied');
+                    icon.className = 'fa-regular fa-copy';
+                }, 1500);
+            }
+
             document.querySelectorAll('.copy-btn').forEach(function (btn) {
                 btn.addEventListener('click', function () {
                     const text = btn.getAttribute('data-copy');
                     const doneMsg = (translations[currentLang] && translations[currentLang].copied) || 'Copied';
                     if (navigator.clipboard && navigator.clipboard.writeText) {
                         navigator.clipboard.writeText(text).then(function () {
+                            flashCheckIcon(btn);
                             showToast(doneMsg + ': ' + text);
                         }).catch(function () {
+                            flashCheckIcon(btn);
                             showToast(text);
                         });
                     } else {
+                        flashCheckIcon(btn);
                         showToast(text);
                     }
                 });
+            });
+
+            // QR Code Modal
+            const qrModal = document.getElementById('qrModal');
+            const qrToggle = document.getElementById('qrToggle');
+            const qrClose = document.getElementById('qrClose');
+            const qrBackdrop = document.getElementById('qrBackdrop');
+            const qrImage = document.getElementById('qrImage');
+            const qrUrlText = document.getElementById('qrUrlText');
+            const qrCopyLinkBtn = document.getElementById('qrCopyLinkBtn');
+            const pageUrl = window.location.href.split('?')[0];
+
+            function openQrModal() {
+                qrUrlText.textContent = pageUrl.replace(/^https?:\/\//, '');
+                qrImage.src = 'https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=6&data=' + encodeURIComponent(pageUrl);
+                qrModal.hidden = false;
+            }
+
+            function closeQrModal() {
+                qrModal.hidden = true;
+            }
+
+            qrToggle.addEventListener('click', openQrModal);
+            qrClose.addEventListener('click', closeQrModal);
+            qrBackdrop.addEventListener('click', closeQrModal);
+
+            qrCopyLinkBtn.addEventListener('click', function () {
+                const doneMsg = (translations[currentLang] && translations[currentLang].copied) || 'Copied';
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(pageUrl).then(function () {
+                        flashCheckIcon(qrCopyLinkBtn);
+                        showToast(doneMsg + ': ' + pageUrl);
+                    }).catch(function () {
+                        showToast(pageUrl);
+                    });
+                } else {
+                    showToast(pageUrl);
+                }
             });
 
             // Máy tính mở thẳng Fanpage, điện thoại qua fb-redirect.html (kèm ngôn ngữ hiện tại)

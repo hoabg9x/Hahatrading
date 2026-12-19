@@ -6,46 +6,57 @@
 }
 
 :root {
-    --bg-gradient: linear-gradient(165deg, #f4f6fa 0%, #e9eef5 55%, #f8fafc 100%);
-    --text-main: #0f172a;
-    --text-sub: #475569;
-    --glass-bg: rgba(255, 255, 255, 0.84);
-    --glass-border: rgba(15, 23, 42, 0.08);
-    --btn-bg: rgba(255, 255, 255, 0.96);
-    --btn-hover-border: rgba(15, 23, 42, 0.22);
-    --icon-bg: #0f172a;
-    --icon-fg: #f8fafc;
-    --accent-gold: #d97706;
-    --accent-gold-soft: rgba(217, 119, 6, 0.14);
-    --shadow-soft: 0 8px 24px rgba(15, 23, 42, 0.06);
-    --shadow-hover: 0 14px 28px rgba(15, 23, 42, 0.11);
-}
-
-body.dark-mode {
-    --bg-gradient: radial-gradient(circle at top, #172033 0%, #0b1120 62%, #060913 100%);
-    --text-main: #f8fafc;
+    --bg-gradient:
+        radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px),
+        radial-gradient(circle at 50% -10%, #1b2538 0%, #0d1320 55%, #070a12 100%);
+    --bg-size: 22px 22px, 100% 100%;
+    --text-main: #f1f5f9;
     --text-sub: #94a3b8;
-    --glass-bg: rgba(15, 23, 42, 0.76);
+    --glass-bg: rgba(15, 23, 42, 0.82);
     --glass-border: rgba(148, 163, 184, 0.16);
-    --btn-bg: rgba(15, 23, 42, 0.9);
-    --btn-hover-border: rgba(251, 191, 36, 0.45);
+    --btn-bg: rgba(17, 24, 39, 0.94);
+    --btn-hover-border: rgba(245, 158, 11, 0.52);
     --icon-bg: #1e293b;
     --icon-fg: #f8fafc;
     --accent-gold: #f59e0b;
-    --accent-gold-soft: rgba(245, 158, 11, 0.16);
+    --accent-gold-soft: rgba(245, 158, 11, 0.15);
+    --verified-color: #38bdf8;
+    --ok-green: #22c55e;
     --shadow-soft: 0 10px 28px rgba(0, 0, 0, 0.42);
-    --shadow-hover: 0 16px 32px rgba(0, 0, 0, 0.55);
+    --shadow-hover: 0 14px 32px rgba(0, 0, 0, 0.58);
+}
+
+body.light-mode {
+    --bg-gradient:
+        radial-gradient(rgba(15, 23, 42, 0.08) 1px, transparent 1px),
+        linear-gradient(165deg, #eef2f7 0%, #e4eaf2 58%, #f8fafc 100%);
+    --bg-size: 22px 22px, 100% 100%;
+    --text-main: #0f172a;
+    --text-sub: #475569;
+    --glass-bg: rgba(255, 255, 255, 0.86);
+    --glass-border: rgba(15, 23, 42, 0.1);
+    --btn-bg: rgba(255, 255, 255, 0.96);
+    --btn-hover-border: rgba(180, 83, 9, 0.42);
+    --icon-bg: #0f172a;
+    --icon-fg: #f8fafc;
+    --accent-gold: #d97706;
+    --accent-gold-soft: rgba(217, 119, 6, 0.12);
+    --verified-color: #0284c7;
+    --ok-green: #16a34a;
+    --shadow-soft: 0 8px 24px rgba(15, 23, 42, 0.06);
+    --shadow-hover: 0 12px 26px rgba(15, 23, 42, 0.11);
 }
 
 body {
     min-height: 100vh;
-    background: var(--bg-gradient);
+    background-image: var(--bg-gradient);
+    background-size: var(--bg-size);
     display: flex;
     flex-direction: column;
     align-items: center;
     padding: 36px 18px 60px;
     color: var(--text-main);
-    transition: background 0.35s ease, color 0.25s ease;
+    transition: background-color 0.35s ease, color 0.25s ease;
 }
 
 .profile-container {
@@ -97,8 +108,8 @@ body {
 }
 
 .lang-btn.active {
-    background: var(--icon-bg);
-    color: var(--icon-fg);
+    background: var(--accent-gold);
+    color: #090d16;
 }
 
 .flag-icon {
@@ -106,7 +117,7 @@ body {
     height: 12px;
     border-radius: 2px;
     flex-shrink: 0;
-    box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.14);
+    box-shadow: 0 0 0 1px rgba(148, 163, 184, 0.25);
 }
 
 .theme-toggle {
@@ -115,7 +126,7 @@ body {
     border-radius: 999px;
     border: 1px solid var(--glass-border);
     background: var(--glass-bg);
-    color: var(--text-main);
+    color: var(--accent-gold);
     backdrop-filter: blur(12px);
     box-shadow: var(--shadow-soft);
     cursor: pointer;
@@ -137,17 +148,29 @@ body {
     border-radius: 50%;
     object-fit: cover;
     margin-bottom: 14px;
-    border: 2px solid var(--glass-border);
+    border: 2px solid var(--accent-gold);
     box-shadow: 0 0 0 4px var(--glass-bg), var(--shadow-soft);
     background-color: #1e293b;
 }
 
 .username {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
     font-size: 19px;
     font-weight: 800;
     color: var(--text-main);
     margin-bottom: 6px;
-    letter-spacing: 0.6px;
+    letter-spacing: 0.9px;
+}
+
+.verified-badge {
+    display: inline-flex;
+    align-items: center;
+    font-size: 17px;
+    color: var(--verified-color);
+    line-height: 1;
 }
 
 .bio {
@@ -159,7 +182,7 @@ body {
 }
 
 .quote-auto {
-    margin-bottom: 22px;
+    margin-bottom: 20px;
     min-height: 22px;
     transition: opacity 0.2s ease;
 }
@@ -173,9 +196,9 @@ body {
     background: var(--glass-bg);
     border: 1px solid var(--glass-border);
     backdrop-filter: blur(12px);
-    border-radius: 18px;
+    border-radius: 14px;
     padding: 12px 16px;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
     display: flex;
     flex-direction: column;
     gap: 10px;
@@ -202,41 +225,84 @@ body {
     flex-shrink: 0;
     width: 32px;
     height: 32px;
-    border-radius: 10px;
+    border-radius: 8px;
     border: 1px solid var(--glass-border);
-    background: var(--btn-bg);
-    color: var(--text-main);
+    background: var(--icon-bg);
+    color: var(--icon-fg);
     cursor: pointer;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    transition: background-color 0.2s ease, border-color 0.2s ease;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
 }
 
 .copy-btn:hover {
     border-color: var(--btn-hover-border);
-    background: var(--accent-gold-soft);
+    color: var(--accent-gold);
+    transform: translateY(-1px);
+}
+
+.copy-btn:active {
+    transform: scale(0.92);
+}
+
+.copy-btn.is-copied {
+    border-color: rgba(34, 197, 94, 0.55);
+    color: var(--ok-green);
+}
+
+/* Thanh trạng thái phiên giao dịch */
+.session-bar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 6px 14px;
+    margin-bottom: 12px;
+    border-radius: 999px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(12px);
+    box-shadow: var(--shadow-soft);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-main);
+    letter-spacing: 0.25px;
+}
+
+.session-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--ok-green);
+    box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.22);
+    flex-shrink: 0;
+}
+
+.session-bar.is-closed .session-dot {
+    background: #94a3b8;
+    box-shadow: 0 0 0 3px rgba(148, 163, 184, 0.2);
 }
 
 .ticker-wrapper {
     width: 100%;
     min-height: 46px;
-    border-radius: 16px;
+    border-radius: 14px;
     overflow: hidden;
     background: var(--glass-bg);
     border: 1px solid var(--glass-border);
     backdrop-filter: blur(12px);
     box-shadow: var(--shadow-soft);
     margin-bottom: 18px;
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
-    mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
 }
 
 .social-row {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 12px;
+    gap: 10px;
     margin-bottom: 20px;
 }
 
@@ -259,13 +325,14 @@ body {
 .social-row a:hover {
     transform: translateY(-2px);
     border-color: var(--btn-hover-border);
+    color: var(--accent-gold);
 }
 
 .links-list {
     width: 100%;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 11px;
 }
 
 .link-btn {
@@ -274,14 +341,14 @@ body {
     align-items: center;
     justify-content: flex-start;
     width: 100%;
-    height: 58px;
-    padding: 0 56px 0 64px;
-    border-radius: 18px;
+    height: 56px;
+    padding: 0 56px 0 62px;
+    border-radius: 14px;
     text-decoration: none;
     color: var(--text-main);
     font-weight: 700;
     font-size: 13.5px;
-    letter-spacing: 0.4px;
+    letter-spacing: 0.5px;
     text-transform: uppercase;
     background: var(--btn-bg);
     border: 1px solid var(--glass-border);
@@ -296,13 +363,13 @@ body {
 }
 
 .link-btn--featured {
-    background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
-    border-color: rgba(255, 255, 255, 0.35);
-    color: #0f172a;
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    border-color: rgba(254, 243, 199, 0.35);
+    color: #090d16;
 }
 
 .link-btn--featured .btn-icon {
-    background-color: #0f172a;
+    background-color: #090d16;
     color: #fbbf24;
 }
 
@@ -312,18 +379,18 @@ body {
     font-size: 10px;
     font-weight: 800;
     padding: 4px 9px;
-    border-radius: 999px;
-    background: #0f172a;
+    border-radius: 6px;
+    background: #090d16;
     color: #fbbf24;
-    letter-spacing: 0.6px;
+    letter-spacing: 0.7px;
 }
 
 .btn-icon {
     position: absolute;
     left: 10px;
-    width: 40px;
-    height: 40px;
-    border-radius: 12px;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
     background-color: var(--icon-bg);
     color: var(--icon-fg);
     display: flex;
@@ -341,6 +408,120 @@ body {
     opacity: 0.85;
 }
 
+/* Modal QR Code */
+.qr-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+}
+
+.qr-modal[hidden] {
+    display: none;
+}
+
+.qr-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.65);
+    backdrop-filter: blur(4px);
+}
+
+.qr-modal-card {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 320px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 24px 20px 20px;
+    text-align: center;
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+}
+
+.qr-close-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1px solid var(--glass-border);
+    background: var(--btn-bg);
+    color: var(--text-sub);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.qr-close-btn:hover {
+    color: var(--text-main);
+    border-color: var(--btn-hover-border);
+}
+
+.qr-modal-card h3 {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-main);
+    margin-bottom: 4px;
+}
+
+.qr-sub {
+    font-size: 12px;
+    color: var(--text-sub);
+    margin-bottom: 14px;
+    word-break: break-all;
+}
+
+.qr-frame {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 14px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+
+.qr-frame img {
+    width: 190px;
+    height: 190px;
+    display: block;
+}
+
+.qr-copy-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    height: 42px;
+    border-radius: 12px;
+    border: 1px solid var(--glass-border);
+    background: var(--btn-bg);
+    color: var(--text-main);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.qr-copy-btn:hover {
+    border-color: var(--btn-hover-border);
+    color: var(--accent-gold);
+}
+
+.qr-copy-btn.is-copied {
+    border-color: rgba(34, 197, 94, 0.55);
+    color: var(--ok-green);
+}
+
 .toast {
     position: fixed;
     bottom: 24px;
@@ -348,7 +529,7 @@ body {
     transform: translate(-50%, 16px);
     background: #0f172a;
     color: #f8fafc;
-    border: 1px solid rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(245, 158, 11, 0.35);
     padding: 10px 18px;
     border-radius: 999px;
     font-size: 13px;
@@ -356,7 +537,7 @@ body {
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.22s ease, transform 0.22s ease;
-    z-index: 999;
+    z-index: 1100;
     white-space: nowrap;
 }
 
@@ -365,18 +546,128 @@ body {
     transform: translate(-50%, 0);
 }
 
-@media (max-width: 480px) {
+@media (max-width: 430px) {
     body {
-        padding: 28px 14px 48px;
+        padding: calc(12px + env(safe-area-inset-top)) 14px calc(16px + env(safe-area-inset-bottom));
+        justify-content: flex-start;
     }
-    .link-btn {
-        height: 54px;
+
+    .profile-container {
+        max-width: 100%;
+    }
+
+    .top-controls {
+        gap: 6px;
+        margin-bottom: 12px;
+    }
+
+    .lang-switcher {
+        padding: 3px 6px;
+    }
+
+    .lang-btn {
+        font-size: 11px;
+        padding: 4px 8px;
+        gap: 4px;
+    }
+
+    .theme-toggle {
+        width: 34px;
+        height: 34px;
+        font-size: 14px;
+    }
+
+    .avatar {
+        width: 78px;
+        height: 78px;
+        margin-bottom: 8px;
+    }
+
+    .username {
+        font-size: 16.5px;
+        margin-bottom: 4px;
+        letter-spacing: 0.6px;
+    }
+
+    .verified-badge {
+        font-size: 15px;
+    }
+
+    .bio {
+        font-size: 13px;
+    }
+
+    .quote-auto {
+        margin-bottom: 12px;
+        min-height: 19px;
+    }
+
+    .contact-box {
+        padding: 9px 12px;
+        gap: 6px;
         font-size: 12.5px;
-        padding-left: 58px;
+        margin-bottom: 10px;
+        border-radius: 12px;
     }
-    .btn-icon {
-        width: 36px;
-        height: 36px;
+
+    .copy-btn {
+        width: 28px;
+        height: 28px;
+        font-size: 12px;
+    }
+
+    .session-bar {
+        padding: 5px 12px;
+        font-size: 11px;
+        margin-bottom: 10px;
+    }
+
+    .ticker-wrapper {
+        min-height: 44px;
+        margin-bottom: 12px;
+        border-radius: 12px;
+    }
+
+    .social-row {
+        gap: 8px;
+        margin-bottom: 12px;
+    }
+
+    .social-row a {
+        width: 38px;
+        height: 38px;
         font-size: 16px;
+        border-radius: 10px;
+    }
+
+    .links-list {
+        gap: 8px;
+    }
+
+    .link-btn {
+        height: 46px;
+        font-size: 12px;
+        padding: 0 46px 0 50px;
+        border-radius: 12px;
+    }
+
+    .btn-icon {
+        left: 7px;
+        width: 32px;
+        height: 32px;
+        font-size: 14px;
+        border-radius: 9px;
+    }
+
+    .btn-badge {
+        right: 12px;
+        font-size: 9.5px;
+        padding: 3px 7px;
+    }
+
+    .disclaimer {
+        margin-top: 12px;
+        font-size: 11px;
+        line-height: 1.4;
     }
 }
