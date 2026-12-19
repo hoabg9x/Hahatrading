@@ -20,8 +20,8 @@
         <img src="avatar.jpg" alt="Avatar" class="avatar">
         
         <h1 class="username">HAHATRADING FOREX</h1>
-        <p class="bio">Kỷ luật là sức mạnh</p>
-        <p class="bio">SĐT: 0979454401<br>Gmail: Toihoangvanhoa@gmail.com</p>
+        <p class="bio" data-i18n="bioSlogan">Kỷ luật là sức mạnh</p>
+        <p class="bio"><span data-i18n="phoneLabel">SĐT</span>: 0979454401<br>Gmail: Toihoangvanhoa@gmail.com</p>
 
         <!-- Hàng icon nhỏ -->
         <div class="social-row">
@@ -63,7 +63,7 @@
 
             <a href="https://www.facebook.com/hahatrading" target="_blank" rel="noopener noreferrer" class="link-btn fb-link">
                 <span class="btn-icon"><i class="fa-brands fa-facebook-f"></i></span>
-                <span>FANPAGE</span>
+                <span data-i18n="fanpageBtn">FANPAGE</span>
             </a>
 
             <a href="https://zalo.me/0979454401" target="_blank" rel="noopener noreferrer" class="link-btn">
@@ -79,6 +79,43 @@
 
     <script>
         (function () {
+            // 1. Tự động đổi ngôn ngữ theo trình duyệt/thiết bị người dùng
+            const translations = {
+                vi: {
+                    bioSlogan: 'Kỷ luật là sức mạnh',
+                    phoneLabel: 'SĐT',
+                    fanpageBtn: 'FANPAGE'
+                },
+                en: {
+                    bioSlogan: 'Discipline is power',
+                    phoneLabel: 'Phone',
+                    fanpageBtn: 'FACEBOOK PAGE'
+                },
+                zh: {
+                    bioSlogan: '自律即力量',
+                    phoneLabel: '电话',
+                    fanpageBtn: '脸书主页'
+                }
+            };
+
+            const userLang = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
+            let langCode = 'en';
+            if (userLang.startsWith('vi')) {
+                langCode = 'vi';
+            } else if (userLang.startsWith('zh')) {
+                langCode = 'zh';
+            }
+
+            document.documentElement.lang = langCode;
+            const dict = translations[langCode];
+            document.querySelectorAll('[data-i18n]').forEach(function (el) {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) {
+                    el.textContent = dict[key];
+                }
+            });
+
+            // 2. Xử lý nút Fanpage: Máy tính mở thẳng, điện thoại qua fb-redirect.html
             const ua = navigator.userAgent || '';
             const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(ua);
             if (!isMobile) return;

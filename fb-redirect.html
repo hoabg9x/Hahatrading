@@ -42,13 +42,13 @@
     <div class="profile-container">
         <div class="redirect-card">
             <img src="avatar.jpg" alt="HaHa Trading" class="avatar">
-            <h2>Mở Fanpage bằng trình duyệt</h2>
+            <h2 data-i18n="heading">Vui lòng mở Fanpage bằng trình duyệt</h2>
             <div class="redirect-actions">
                 <a id="openChromeBtn" href="https://www.facebook.com/hahatrading" class="link-btn">
-                    <span>MỞ BẰNG Trình duyệt</span>
+                    <span data-i18n="openBtn">MỞ BẰNG TRÌNH DUYỆT</span>
                 </a>
                 <div id="statusNote" class="status-note"></div>
-                <a href="index.html" class="modal-close" style="font-size:14px;">Quay lại trang Bio</a>
+                <a href="index.html" class="modal-close" style="font-size:14px;" data-i18n="backLink">Quay lại trang Bio</a>
             </div>
         </div>
     </div>
@@ -61,35 +61,33 @@
             const isAndroid = /Android/i.test(ua);
             const isIOS = /iPhone|iPad|iPod/i.test(ua);
 
-            const openChromeBtn = document.getElementById('openChromeBtn');
-            const openSafariBtn = document.getElementById('openSafariBtn');
-            const statusText = document.getElementById('statusText');
-            const statusNote = document.getElementById('statusNote');
-
-            function copyFallback() {
-                if (navigator.clipboard && navigator.clipboard.writeText) {
-                    navigator.clipboard.writeText(fbUrl).catch(function () {});
+            const translations = {
+                vi: {
+                    pageTitle: 'Mở Fanpage HaHa Trading',
+                    heading: 'Vui lòng mở Fanpage bằng trình duyệt',
+                    openBtn: 'MỞ BẰNG TRÌNH DUYỆT',
+                    backLink: 'Quay lại trang Bio',
+                    iosNote: 'Đang thử mở trình duyệt... Nếu không mở được, hãy giữ nút "Mở bằng trình duyệt" => chọn "Mở liên kết".'
+                },
+                en: {
+                    pageTitle: 'Open HaHa Trading Page',
+                    heading: 'Please open the Fanpage in your browser',
+                    openBtn: 'OPEN IN BROWSER',
+                    backLink: 'Back to Bio page',
+                    iosNote: 'Trying to open browser... If it does not open, press and hold "Open in browser" => choose "Open Link".'
+                },
+                zh: {
+                    pageTitle: '打开 HaHa Trading 主页',
+                    heading: '请在浏览器中打开主页',
+                    openBtn: '在浏览器中打开',
+                    backLink: '返回主页',
+                    iosNote: '正在尝试打开浏览器... 若无法打开，请长按“在浏览器中打开” => 选择“打开链接”。'
                 }
-            }
+            };
 
-            openChromeBtn.addEventListener('click', function (e) {
-                e.preventDefault();
-                if (isAndroid) {
-                    window.location.href =
-                        'intent://' +
-                        fbHostPath +
-                        '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' +
-                        encodeURIComponent(fbUrl) +
-                        ';end';
-                } else if (isIOS) {
-                    copyFallback();
-                    statusNote.textContent = 'Đang thử mở trình duyệt... Nếu không mở được, hãy giữ nút "Mở bằng trình duyệt" => chọn "Mở liên kết" .';
-                    window.location.href = 'googlechromes://' + fbHostPath;
-                } else {
-                    window.location.href = fbUrl;
-                }
-            });
-        })();
-    </script>
-</body>
-</html>
+            const userLang = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
+            let langCode = 'en';
+            if (userLang.startsWith('vi')) {
+                langCode = 'vi';
+            } else if (userLang.startsWith('zh')) {
+                
