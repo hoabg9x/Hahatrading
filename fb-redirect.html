@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mở Fanpage HaHa Trading</title>
+    <link rel="icon" type="image/png" href="logo.png">
     <link rel="stylesheet" href="style.css">
     <style>
         .redirect-card {
@@ -17,7 +18,7 @@
         }
         .redirect-card h2 {
             font-size: 19px;
-            margin-bottom: 10px;
+            margin-bottom: 14px;
         }
         .redirect-card p {
             font-size: 14px;
@@ -41,37 +42,6 @@
 <body>
     <div class="profile-container">
         <div class="redirect-card">
-            <div class="lang-switcher" role="group" aria-label="Language switcher">
-                <button type="button" class="lang-btn" data-lang="vi">
-                    <svg class="flag-icon" viewBox="0 0 30 20" aria-hidden="true">
-                        <rect width="30" height="20" fill="#da251d"/>
-                        <polygon points="15,4 17.9,12.8 10.4,7.4 19.6,7.4 12.1,12.8" fill="#ffff00"/>
-                    </svg>
-                    <span>VI</span>
-                </button>
-                <button type="button" class="lang-btn" data-lang="en">
-                    <svg class="flag-icon" viewBox="0 0 30 20" aria-hidden="true">
-                        <rect width="30" height="20" fill="#012169"/>
-                        <path d="M0,0 L30,20 M30,0 L0,20" stroke="#ffffff" stroke-width="3.6"/>
-                        <path d="M0,0 L30,20 M30,0 L0,20" stroke="#c8102e" stroke-width="2"/>
-                        <path d="M15,0 V20 M0,10 H30" stroke="#ffffff" stroke-width="6"/>
-                        <path d="M15,0 V20 M0,10 H30" stroke="#c8102e" stroke-width="3.4"/>
-                    </svg>
-                    <span>EN</span>
-                </button>
-                <button type="button" class="lang-btn" data-lang="zh">
-                    <svg class="flag-icon" viewBox="0 0 30 20" aria-hidden="true">
-                        <rect width="30" height="20" fill="#de2910"/>
-                        <polygon points="6,4.2 7.2,7.8 4.1,5.6 7.9,5.6 4.8,7.8" fill="#ffde00"/>
-                        <circle cx="11.5" cy="3.2" r="0.9" fill="#ffde00"/>
-                        <circle cx="13.2" cy="5.2" r="0.9" fill="#ffde00"/>
-                        <circle cx="13.2" cy="7.8" r="0.9" fill="#ffde00"/>
-                        <circle cx="11.5" cy="9.8" r="0.9" fill="#ffde00"/>
-                    </svg>
-                    <span>ZH</span>
-                </button>
-            </div>
-
             <img src="avatar.jpg" alt="HaHa Trading" class="avatar">
             <h2 data-i18n="heading">Vui lòng mở Fanpage bằng trình duyệt</h2>
             <div class="redirect-actions">
@@ -79,7 +49,7 @@
                     <span data-i18n="openBtn">MỞ BẰNG TRÌNH DUYỆT</span>
                 </a>
                 <div id="statusNote" class="status-note"></div>
-                <a href="index.html" class="modal-close" style="font-size:14px;" data-i18n="backLink">Quay lại trang Bio</a>
+                <a id="backBioLink" href="index.html" class="modal-close" style="font-size:14px;" data-i18n="backLink">Quay lại trang Bio</a>
             </div>
         </div>
     </div>
@@ -116,7 +86,12 @@
                 }
             };
 
-            function detectLanguage() {
+            function resolveLanguage() {
+                try {
+                    const qLang = (new URLSearchParams(window.location.search).get('lang') || '').toLowerCase();
+                    if (translations[qLang]) return qLang;
+                } catch (e) {}
+
                 try {
                     const saved = localStorage.getItem('haha_lang');
                     if (saved && translations[saved]) return saved;
@@ -128,32 +103,24 @@
                 return 'en';
             }
 
-            let currentLang = detectLanguage();
+            const currentLang = resolveLanguage();
+            const t = translations[currentLang];
 
-            function applyLanguage(langCode) {
-                currentLang = translations[langCode] ? langCode : 'en';
-                const t = translations[currentLang];
-                document.documentElement.lang = currentLang;
-                document.title = t.pageTitle;
-                document.querySelectorAll('[data-i18n]').forEach(function (el) {
-                    const key = el.getAttribute('data-i18n');
-                    if (t[key]) el.textContent = t[key];
-                });
-                document.querySelectorAll('.lang-btn').forEach(function (btn) {
-                    btn.classList.toggle('active', btn.getAttribute('data-lang') === currentLang);
-                });
-                try {
-                    localStorage.setItem('haha_lang', currentLang);
-                } catch (e) {}
-            }
-
-            applyLanguage(currentLang);
-
-            document.querySelectorAll('.lang-btn').forEach(function (btn) {
-                btn.addEventListener('click', function () {
-                    applyLanguage(btn.getAttribute('data-lang'));
-                });
+            document.documentElement.lang = currentLang;
+            document.title = t.pageTitle;
+            document.querySelectorAll('[data-i18n]').forEach(function (el) {
+                const key = el.getAttribute('data-i18n');
+                if (t[key]) el.textContent = t[key];
             });
+
+            try {
+                localStorage.setItem('haha_lang', currentLang);
+            } catch (e) {}
+
+            const backBioLink = document.getElementById('backBioLink');
+            if (backBioLink) {
+                backBioLink.href = 'index.html?lang=' + encodeURIComponent(currentLang);
+            }
 
             const openChromeBtn = document.getElementById('openChromeBtn');
             const statusNote = document.getElementById('statusNote');
@@ -175,7 +142,7 @@
                         ';end';
                 } else if (isIOS) {
                     copyFallback();
-                    statusNote.textContent = translations[currentLang].iosNote;
+                    statusNote.textContent = t.iosNote;
                     window.location.href = 'googlechromes://' + fbHostPath;
                 } else {
                     window.location.href = fbUrl;

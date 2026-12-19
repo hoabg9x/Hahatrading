@@ -77,7 +77,6 @@
         </div>
 
         <!-- Danh sách các nút liên kết -->
-                <!-- Danh sách các nút liên kết -->
         <div class="links-list">
             <a href="https://www.instagram.com/_haha.hvh99/" target="_blank" rel="noopener noreferrer" class="link-btn">
                 <span class="btn-icon"><i class="fa-brands fa-instagram"></i></span>
@@ -113,7 +112,7 @@
 
     <script>
         (function () {
-                       const translations = {
+            const translations = {
                 vi: {
                     bioSlogan: 'Kỷ luật là sức mạnh',
                     phoneLabel: 'SĐT',
@@ -143,7 +142,14 @@
                 }
             };
 
+            let currentLang = 'vi';
+
             function detectLanguage() {
+                try {
+                    const qLang = (new URLSearchParams(window.location.search).get('lang') || '').toLowerCase();
+                    if (translations[qLang]) return qLang;
+                } catch (e) {}
+
                 try {
                     const saved = localStorage.getItem('haha_lang');
                     if (saved && translations[saved]) return saved;
@@ -156,17 +162,18 @@
             }
 
             function applyLanguage(langCode) {
-                const dict = translations[langCode] || translations.en;
-                document.documentElement.lang = langCode;
+                currentLang = translations[langCode] ? langCode : 'en';
+                const dict = translations[currentLang];
+                document.documentElement.lang = currentLang;
                 document.querySelectorAll('[data-i18n]').forEach(function (el) {
                     const key = el.getAttribute('data-i18n');
                     if (dict[key]) el.textContent = dict[key];
                 });
                 document.querySelectorAll('.lang-btn').forEach(function (btn) {
-                    btn.classList.toggle('active', btn.getAttribute('data-lang') === langCode);
+                    btn.classList.toggle('active', btn.getAttribute('data-lang') === currentLang);
                 });
                 try {
-                    localStorage.setItem('haha_lang', langCode);
+                    localStorage.setItem('haha_lang', currentLang);
                 } catch (e) {}
             }
 
@@ -178,7 +185,7 @@
                 });
             });
 
-            // Máy tính mở thẳng Fanpage, điện thoại qua fb-redirect.html
+            // Máy tính mở thẳng Fanpage, điện thoại qua fb-redirect.html (kèm ngôn ngữ hiện tại)
             const ua = navigator.userAgent || '';
             const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(ua);
             if (!isMobile) return;
@@ -186,7 +193,7 @@
             document.querySelectorAll('.fb-link').forEach(function (link) {
                 link.addEventListener('click', function (e) {
                     e.preventDefault();
-                    window.location.href = 'fb-redirect.html';
+                    window.location.href = 'fb-redirect.html?lang=' + encodeURIComponent(currentLang);
                 });
             });
         })();
