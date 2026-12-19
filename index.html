@@ -16,6 +16,38 @@
 <body>
 
     <div class="profile-container">
+        <!-- Nút chọn ngôn ngữ kèm quốc kỳ -->
+        <div class="lang-switcher" role="group" aria-label="Language switcher">
+            <button type="button" class="lang-btn" data-lang="vi">
+                <svg class="flag-icon" viewBox="0 0 30 20" aria-hidden="true">
+                    <rect width="30" height="20" fill="#da251d"/>
+                    <polygon points="15,4 17.9,12.8 10.4,7.4 19.6,7.4 12.1,12.8" fill="#ffff00"/>
+                </svg>
+                <span>VI</span>
+            </button>
+            <button type="button" class="lang-btn" data-lang="en">
+                <svg class="flag-icon" viewBox="0 0 30 20" aria-hidden="true">
+                    <rect width="30" height="20" fill="#012169"/>
+                    <path d="M0,0 L30,20 M30,0 L0,20" stroke="#ffffff" stroke-width="3.6"/>
+                    <path d="M0,0 L30,20 M30,0 L0,20" stroke="#c8102e" stroke-width="2"/>
+                    <path d="M15,0 V20 M0,10 H30" stroke="#ffffff" stroke-width="6"/>
+                    <path d="M15,0 V20 M0,10 H30" stroke="#c8102e" stroke-width="3.4"/>
+                </svg>
+                <span>EN</span>
+            </button>
+            <button type="button" class="lang-btn" data-lang="zh">
+                <svg class="flag-icon" viewBox="0 0 30 20" aria-hidden="true">
+                    <rect width="30" height="20" fill="#de2910"/>
+                    <polygon points="6,4.2 7.2,7.8 4.1,5.6 7.9,5.6 4.8,7.8" fill="#ffde00"/>
+                    <circle cx="11.5" cy="3.2" r="0.9" fill="#ffde00"/>
+                    <circle cx="13.2" cy="5.2" r="0.9" fill="#ffde00"/>
+                    <circle cx="13.2" cy="7.8" r="0.9" fill="#ffde00"/>
+                    <circle cx="11.5" cy="9.8" r="0.9" fill="#ffde00"/>
+                </svg>
+                <span>ZH</span>
+            </button>
+        </div>
+
         <!-- Ảnh đại diện lấy trực tiếp từ file avatar.jpg cùng thư mục -->
         <img src="avatar.jpg" alt="Avatar" class="avatar">
         
@@ -45,20 +77,21 @@
         </div>
 
         <!-- Danh sách các nút liên kết -->
+                <!-- Danh sách các nút liên kết -->
         <div class="links-list">
             <a href="https://www.instagram.com/_haha.hvh99/" target="_blank" rel="noopener noreferrer" class="link-btn">
                 <span class="btn-icon"><i class="fa-brands fa-instagram"></i></span>
-                <span>INSTAGRAM</span>
+                <span data-i18n="instagramBtn">INSTAGRAM</span>
             </a>
 
             <a href="https://www.tiktok.com/@hahatrading_forex" target="_blank" rel="noopener noreferrer" class="link-btn">
                 <span class="btn-icon"><i class="fa-brands fa-tiktok"></i></span>
-                <span>TIKTOK</span>
+                <span data-i18n="tiktokBtn">TIKTOK</span>
             </a>
 
             <a href="https://www.youtube.com/@hahatrading_forex" target="_blank" rel="noopener noreferrer" class="link-btn">
                 <span class="btn-icon"><i class="fa-brands fa-youtube"></i></span>
-                <span>YOUTUBE</span>
+                <span data-i18n="youtubeBtn">YOUTUBE</span>
             </a>
 
             <a href="https://www.facebook.com/hahatrading" target="_blank" rel="noopener noreferrer" class="link-btn fb-link">
@@ -72,50 +105,80 @@
                         <path d="M12 2C6.48 2 2 6.03 2 11c0 2.75 1.37 5.21 3.53 6.85-.14 1.38-.68 2.86-1.45 3.85-.16.21.02.5.28.44 1.88-.42 3.84-1.26 5.19-1.99.8.19 1.62.29 2.45.29 5.52 0 10-4.03 10-9s-4.48-9-10-9zm-1.2 11.4H7.4c-.34 0-.52-.4-.31-.67l2.53-3.23H7.75a.55.55 0 0 1 0-1.1h3.05c.34 0 .52.4.31.67l-2.53 3.23h2.22a.55.55 0 0 1 0 1.1zm2.85 0a.55.55 0 0 1-.55-.55V8.95a.55.55 0 0 1 1.1 0v3.9c0 .3-.25.55-.55.55zm3.3.1a2.15 2.15 0 1 1 0-4.3 2.15 2.15 0 0 1 0 4.3zm0-3.2a1.05 1.05 0 1 0 0 2.1 1.05 1.05 0 0 0 0-2.1z"/>
                     </svg>
                 </span>
-                <span>ZALO</span>
+                <span data-i18n="zaloBtn">ZALO</span>
             </a>
         </div>
+
     </div>
 
     <script>
         (function () {
-            // 1. Tự động đổi ngôn ngữ theo trình duyệt/thiết bị người dùng
-            const translations = {
+                       const translations = {
                 vi: {
                     bioSlogan: 'Kỷ luật là sức mạnh',
                     phoneLabel: 'SĐT',
-                    fanpageBtn: 'FANPAGE'
+                    instagramBtn: 'INSTAGRAM',
+                    tiktokBtn: 'TIKTOK',
+                    youtubeBtn: 'YOUTUBE',
+                    fanpageBtn: 'FACEBOOK PAGE',
+                    zaloBtn: 'ZALO'
                 },
                 en: {
                     bioSlogan: 'Discipline is power',
                     phoneLabel: 'Phone',
-                    fanpageBtn: 'FACEBOOK PAGE'
+                    instagramBtn: 'INSTAGRAM',
+                    tiktokBtn: 'TIKTOK',
+                    youtubeBtn: 'YOUTUBE',
+                    fanpageBtn: 'FACEBOOK PAGE',
+                    zaloBtn: 'ZALO'
                 },
                 zh: {
                     bioSlogan: '自律即力量',
                     phoneLabel: '电话',
-                    fanpageBtn: '脸书主页'
+                    instagramBtn: '照片墙',
+                    tiktokBtn: '抖音',
+                    youtubeBtn: '油管',
+                    fanpageBtn: '脸书主页',
+                    zaloBtn: '扎洛'
                 }
             };
 
-            const userLang = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
-            let langCode = 'en';
-            if (userLang.startsWith('vi')) {
-                langCode = 'vi';
-            } else if (userLang.startsWith('zh')) {
-                langCode = 'zh';
+            function detectLanguage() {
+                try {
+                    const saved = localStorage.getItem('haha_lang');
+                    if (saved && translations[saved]) return saved;
+                } catch (e) {}
+
+                const userLang = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
+                if (userLang.startsWith('vi')) return 'vi';
+                if (userLang.startsWith('zh')) return 'zh';
+                return 'en';
             }
 
-            document.documentElement.lang = langCode;
-            const dict = translations[langCode];
-            document.querySelectorAll('[data-i18n]').forEach(function (el) {
-                const key = el.getAttribute('data-i18n');
-                if (dict[key]) {
-                    el.textContent = dict[key];
-                }
+            function applyLanguage(langCode) {
+                const dict = translations[langCode] || translations.en;
+                document.documentElement.lang = langCode;
+                document.querySelectorAll('[data-i18n]').forEach(function (el) {
+                    const key = el.getAttribute('data-i18n');
+                    if (dict[key]) el.textContent = dict[key];
+                });
+                document.querySelectorAll('.lang-btn').forEach(function (btn) {
+                    btn.classList.toggle('active', btn.getAttribute('data-lang') === langCode);
+                });
+                try {
+                    localStorage.setItem('haha_lang', langCode);
+                } catch (e) {}
+            }
+
+            applyLanguage(detectLanguage());
+
+            document.querySelectorAll('.lang-btn').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    applyLanguage(btn.getAttribute('data-lang'));
+                });
             });
 
-            // 2. Xử lý nút Fanpage: Máy tính mở thẳng, điện thoại qua fb-redirect.html
+            // Máy tính mở thẳng Fanpage, điện thoại qua fb-redirect.html
             const ua = navigator.userAgent || '';
             const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(ua);
             if (!isMobile) return;
