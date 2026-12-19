@@ -26,12 +26,16 @@
             padding: 32px 24px 26px;
             text-align: center;
             box-shadow: var(--shadow-soft);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
         }
 
         .redirect-card .avatar {
             width: 88px;
             height: 88px;
-            margin: 0 auto 16px;
+            margin: 0 auto 14px;
+            display: block;
         }
 
         .redirect-tag {
@@ -59,6 +63,7 @@
         }
 
         .redirect-actions {
+            width: 100%;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -154,7 +159,7 @@
             <h2 data-i18n="heading">Vui lòng mở Fanpage bằng trình duyệt</h2>
 
             <div class="redirect-actions">
-                <a id="openChromeBtn" href="https://www.facebook.com/hahatrading" class="open-browser-btn">
+                <a id="openChromeBtn" href="https://www.facebook.com/hahatrading" rel="noopener noreferrer" class="open-browser-btn">
                     <i class="fa-solid fa-arrow-up-right-from-square"></i>
                     <span data-i18n="openBtn">MỞ BẰNG TRÌNH DUYỆT</span>
                 </a>
@@ -183,8 +188,13 @@
             const fbHostPath = 'www.facebook.com/hahatrading';
             const ua = navigator.userAgent || '';
             const isAndroid = /Android/i.test(ua);
-            const isIOS = /iPhone|iPad|iPod/i.test(ua);
+            const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+            const isFbBrowser = /FBAN|FBAV|FB_IAB|FBIOS|FB4A|FBSS|FBMD|FBDV|FBSV|FBOP|FBCR/i.test(ua);
 
+            if (!isFbBrowser) {
+                window.location.replace(fbUrl);
+                return;
+            }
             const translations = {
                 vi: {
                     pageTitle: 'Mở Fanpage HaHa Trading',
@@ -193,7 +203,7 @@
                     copyBtn: 'Sao chép liên kết Fanpage',
                     copied: 'Đã sao chép liên kết',
                     backLink: 'Quay lại trang Bio',
-                    iosNote: 'Đang thử mở trình duyệt... Nếu không mở được, hãy giữ nút "Mở bằng trình duyệt" => chọn "Mở liên kết".'
+                    iosNote: 'Đã thử mở trình duyệt. Nếu không mở được, hãy giữ nút "Mở bằng trình duyệt" => chọn "Mở liên kết" hoặc dán link đã sao chép.'
                 },
                 en: {
                     pageTitle: 'Open HaHa Trading Page',
@@ -202,7 +212,7 @@
                     copyBtn: 'Copy Fanpage link',
                     copied: 'Link copied',
                     backLink: 'Back to Bio page',
-                    iosNote: 'Trying to open browser... If it does not open, press and hold "Open in browser" => choose "Open Link".'
+                    iosNote: 'Tried opening browser. If it does not open, press and hold "Open in browser" => choose "Open Link" or paste the copied link.'
                 },
                 zh: {
                     pageTitle: '打开 HaHa Trading 主页',
@@ -211,7 +221,7 @@
                     copyBtn: '复制主页链接',
                     copied: '链接已复制',
                     backLink: '返回主页',
-                    iosNote: '正在尝试打开浏览器... 若无法打开，请长按“在浏览器中打开” => 选择“打开链接”。'
+                    iosNote: '正在尝试打开浏览器。若无法打开，请长按“在浏览器中打开” => 选择“打开链接”或粘贴已复制的链接。'
                 }
             };
 
@@ -269,21 +279,39 @@
                 }, 1800);
             }
 
-            function copyFallback() {
-                if (navigator.clipboard && navigator.clipboard.writeText) {
-                    return navigator.clipboard.writeText(fbUrl).then(function () {
+            function copyFallback(text) {
+                const value = text || fbUrl;
+                if (navigator.clipboard && window.isSecureContext && navigator.clipboard.writeText) {
+                    return navigator.clipboard.writeText(value).then(function () {
                         return true;
                     }).catch(function () {
-                        return false;
+                        return execCopyFallback(value);
                     });
                 }
-                return Promise.resolve(false);
+                return Promise.resolve(execCopyFallback(value));
+            }
+
+            function execCopyFallback(value) {
+                try {
+                    const ta = document.createElement('textarea');
+                    ta.value = value;
+                    ta.setAttribute('readonly', '');
+                    ta.style.position = 'fixed';
+                    ta.style.opacity = '0';
+                    document.body.appendChild(ta);
+                    ta.select();
+                    const ok = document.execCommand('copy');
+                    document.body.removeChild(ta);
+                    return ok;
+                } catch (e) {
+                    return false;
+                }
             }
 
             const copyFbBtn = document.getElementById('copyFbBtn');
             if (copyFbBtn) {
                 copyFbBtn.addEventListener('click', function () {
-                    copyFallback().then(function (ok) {
+                    copyFallback(fbUrl).then(function (ok) {
                         showToast(ok ? t.copied : fbUrl);
                     });
                 });
@@ -292,23 +320,29 @@
             const openChromeBtn = document.getElementById('openChromeBtn');
             const statusNote = document.getElementById('statusNote');
 
-            openChromeBtn.addEventListener('click', function (e) {
-                e.preventDefault();
-                if (isAndroid) {
-                    window.location.href =
-                        'intent://' +
-                        fbHostPath +
-                        '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' +
-                        encodeURIComponent(fbUrl) +
-                        ';end';
-                } else if (isIOS) {
-                    copyFallback();
-                    statusNote.textContent = t.iosNote;
-                    window.location.href = 'googlechromes://' + fbHostPath;
-                } else {
-                    window.location.href = fbUrl;
-                }
-            });
+            if (openChromeBtn) {
+                openChromeBtn.addEventListener('click', function (e) {
+                    if (isAndroid) {
+                        e.preventDefault();
+                        window.location.href =
+                            'intent://' +
+                            fbHostPath +
+                            '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' +
+                            encodeURIComponent(fbUrl) +
+                            ';end';
+                    } else if (isIOS) {
+                        e.preventDefault();
+                        copyFallback(fbUrl);
+                        if (statusNote) statusNote.textContent = t.iosNote;
+                        window.location.href = 'googlechromes://' + fbHostPath;
+                        setTimeout(function () {
+                            if (!document.hidden) {
+                                window.location.href = fbUrl;
+                            }
+                        }, 900);
+                    }
+                });
+            }
         })();
     </script>
 </body>

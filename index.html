@@ -84,7 +84,6 @@
                 <a href="mailto:Toihoangvanhoa@gmail.com" class="contact-link">
                     <i class="fa-regular fa-envelope contact-mini-icon"></i>
                     <span><span data-i18n="emailLabel">Gmail</span>: <strong>Toihoangvanhoa@gmail.com</strong></span>
-
                 </a>
                 <button type="button" class="copy-btn" data-copy="Toihoangvanhoa@gmail.com" aria-label="Copy email">
                     <i class="fa-regular fa-copy"></i>
@@ -217,7 +216,7 @@
             const translations = {
                 vi: {
                     phoneLabel: 'SĐT',
-                     emailLabel: 'Gmail',
+                    emailLabel: 'Gmail',
                     copied: 'Đã sao chép',
                     lotBtn: 'CÔNG CỤ TÍNH LOT SIZE',
                     instagramBtn: 'INSTAGRAM',
@@ -267,6 +266,7 @@
 
             let currentLang = 'vi';
             let quoteIndex = 0;
+            let tickerRenderSeq = 0;
 
             function pickRandomQuoteIndex(total, current) {
                 if (total <= 1) return 0;
@@ -322,6 +322,7 @@
             function renderTicker(isLight) {
                 const container = document.getElementById('tickerContainer');
                 if (!container) return;
+                const seq = ++tickerRenderSeq;
                 container.innerHTML = '';
 
                 const script = document.createElement('script');
@@ -344,7 +345,9 @@
                     colorTheme: isLight ? 'light' : 'dark',
                     locale: currentLang === 'zh' ? 'zh_CN' : (currentLang === 'en' ? 'en' : 'vi_VN')
                 });
-                container.appendChild(script);
+                if (seq === tickerRenderSeq) {
+                    container.appendChild(script);
+                }
             }
 
             function applyTheme(isLight, skipTicker) {
@@ -404,7 +407,7 @@
 
             document.querySelectorAll('.lang-btn').forEach(function (btn) {
                 btn.addEventListener('click', function () {
-                    applyLanguage(btn.getAttribute('data-lang'), true);
+                    applyLanguage(btn.getAttribute('data-lang'), false);
                 });
             });
 
@@ -413,12 +416,14 @@
             });
 
             const sloganEl = document.querySelector('[data-i18n="bioSlogan"]');
+            let quoteTimer = null;
             setInterval(function () {
                 const langQuotes = quotes[currentLang] || quotes.en;
                 quoteIndex = pickRandomQuoteIndex(langQuotes.length, quoteIndex);
                 if (sloganEl) {
                     sloganEl.classList.add('is-fading');
-                    setTimeout(function () {
+                    clearTimeout(quoteTimer);
+                    quoteTimer = setTimeout(function () {
                         sloganEl.textContent = langQuotes[quoteIndex];
                         sloganEl.classList.remove('is-fading');
                     }, 180);
@@ -448,22 +453,42 @@
                 }, 1500);
             }
 
+            function copyText(text) {
+                if (navigator.clipboard && window.isSecureContext && navigator.clipboard.writeText) {
+                    return navigator.clipboard.writeText(text).then(function () {
+                        return true;
+                    }).catch(function () {
+                        return execCopy(text);
+                    });
+                }
+                return Promise.resolve(execCopy(text));
+            }
+
+            function execCopy(text) {
+                try {
+                    const ta = document.createElement('textarea');
+                    ta.value = text;
+                    ta.setAttribute('readonly', '');
+                    ta.style.position = 'fixed';
+                    ta.style.opacity = '0';
+                    document.body.appendChild(ta);
+                    ta.select();
+                    const ok = document.execCommand('copy');
+                    document.body.removeChild(ta);
+                    return ok;
+                } catch (e) {
+                    return false;
+                }
+            }
+
             document.querySelectorAll('.copy-btn').forEach(function (btn) {
                 btn.addEventListener('click', function () {
                     const text = btn.getAttribute('data-copy');
                     const doneMsg = (translations[currentLang] && translations[currentLang].copied) || 'Copied';
-                    if (navigator.clipboard && navigator.clipboard.writeText) {
-                        navigator.clipboard.writeText(text).then(function () {
-                            flashCheckIcon(btn);
-                            showToast(doneMsg + ': ' + text);
-                        }).catch(function () {
-                            flashCheckIcon(btn);
-                            showToast(text);
-                        });
-                    } else {
+                    copyText(text).then(function (ok) {
                         flashCheckIcon(btn);
-                        showToast(text);
-                    }
+                        showToast((ok ? doneMsg + ': ' : '') + text);
+                    });
                 });
             });
 
@@ -481,41 +506,44 @@
                 qrUrlText.textContent = pageUrl.replace(/^https?:\/\//, '');
                 qrImage.src = 'https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=6&data=' + encodeURIComponent(pageUrl);
                 qrModal.hidden = false;
+                document.body.style.overflow = 'hidden';
             }
 
             function closeQrModal() {
                 qrModal.hidden = true;
+                document.body.style.overflow = '';
             }
 
             qrToggle.addEventListener('click', openQrModal);
             qrClose.addEventListener('click', closeQrModal);
             qrBackdrop.addEventListener('click', closeQrModal);
-
-            qrCopyLinkBtn.addEventListener('click', function () {
-                const doneMsg = (translations[currentLang] && translations[currentLang].copied) || 'Copied';
-                if (navigator.clipboard && navigator.clipboard.writeText) {
-                    navigator.clipboard.writeText(pageUrl).then(function () {
-                        flashCheckIcon(qrCopyLinkBtn);
-                        showToast(doneMsg + ': ' + pageUrl);
-                    }).catch(function () {
-                        showToast(pageUrl);
-                    });
-                } else {
-                    showToast(pageUrl);
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && !qrModal.hidden) {
+                    closeQrModal();
                 }
             });
 
-            // Máy tính mở thẳng Fanpage, điện thoại qua fb-redirect.html (kèm ngôn ngữ hiện tại)
-            const ua = navigator.userAgent || '';
-            const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(ua);
-            if (!isMobile) return;
-
-            document.querySelectorAll('.fb-link').forEach(function (link) {
-                link.addEventListener('click', function (e) {
-                    e.preventDefault();
-                    window.location.href = 'fb-redirect.html?lang=' + encodeURIComponent(currentLang);
+            qrCopyLinkBtn.addEventListener('click', function () {
+                const doneMsg = (translations[currentLang] && translations[currentLang].copied) || 'Copied';
+                copyText(pageUrl).then(function (ok) {
+                    flashCheckIcon(qrCopyLinkBtn);
+                    showToast((ok ? doneMsg + ': ' : '') + pageUrl);
                 });
             });
+
+                        // Chỉ trình duyệt nội bộ của Facebook mới mở fb-redirect.html; các trình duyệt khác vào thẳng Fanpage
+            const ua = navigator.userAgent || '';
+            const isFbBrowser = /FBAN|FBAV|FB_IAB|FBIOS|FB4A|FBSS|FBMD|FBDV|FBSV|FBOP|FBCR/i.test(ua);
+
+            if (isFbBrowser) {
+                document.querySelectorAll('.fb-link').forEach(function (link) {
+                    link.addEventListener('click', function (e) {
+                        e.preventDefault();
+                        window.location.href = 'fb-redirect.html?lang=' + encodeURIComponent(currentLang);
+                    });
+                });
+            }
+
         })();
     </script>
 
