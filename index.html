@@ -34,7 +34,7 @@
             <a href="https://www.youtube.com/@hahatrading_forex" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
                 <i class="fa-brands fa-youtube"></i>
             </a>
-            <a href="https://www.facebook.com/hahatrading" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+            <a href="https://www.facebook.com/profile.php?id=143128547340900" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="fb-link">
                 <i class="fa-brands fa-facebook"></i>
             </a>
             <a href="https://zalo.me/0979454401" target="_blank" rel="noopener noreferrer" aria-label="Zalo">
@@ -61,7 +61,7 @@
                 <span>YOUTUBE</span>
             </a>
 
-            <a href="https://www.facebook.com/hahatrading" target="_blank" rel="noopener noreferrer" class="link-btn">
+            <a href="https://www.facebook.com/profile.php?id=143128547340900" target="_blank" rel="noopener noreferrer" class="link-btn fb-link">
                 <span class="btn-icon"><i class="fa-brands fa-facebook-f"></i></span>
                 <span>FANPAGE</span>
             </a>
@@ -76,6 +76,19 @@
             </a>
         </div>
     </div>
+
+    <script>
+        (function () {
+            const ua = navigator.userAgent || '';
+            const isInApp = /FBAN|FBAV|Instagram|TikTok|Zalo/i.test(ua);
+            if (isInApp) {
+                document.querySelectorAll('.fb-link').forEach(function (el) {
+                    el.removeAttribute('target');
+                    el.href = 'https://m.facebook.com/profile.php?id=143128547340900';
+                });
+            }
+        })();
+    </script>
 
 </body>
 </html>
